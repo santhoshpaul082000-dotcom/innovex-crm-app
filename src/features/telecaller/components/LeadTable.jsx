@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowRightLeft, Eye, Pencil, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowRightLeft, Eye, MessageSquare, Pencil, Trash2 } from 'lucide-react'
 import Badge from '../../../components/common/Badge.jsx'
 import Button from '../../../components/common/Button.jsx'
 import Card from '../../../components/common/Card.jsx'
@@ -25,6 +25,12 @@ const ALL_LEAD_COLUMNS = [
   { key: 'createdDate', label: 'Created Date' }, { key: 'followUpDate', label: 'Follow-up Date' },
   { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
+const COUNSELLOR_COLUMNS = [
+  { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
+  { key: 'interestedProgram', label: 'Interested Course' }, { key: 'priority', label: 'Priority' },
+  { key: 'assignedSalesperson', label: 'Assigned Counsellor' }, { key: 'walkedInDate', label: 'Walked-in Date' },
+  { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
+]
 const FOLLOWUP_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'followUpDate', label: 'Follow-up Date' }, { key: 'followUpTime', label: 'Follow-up Time' },
@@ -42,17 +48,20 @@ function StatusBadge({ status }) {
 }
 
 /** Render view/edit/delete lead actions with accessible row-specific labels. @param {{row: object, onView: Function, onEdit: Function, onDelete: Function}} props @returns {JSX.Element} */
-function LeadActions({ row, onView, onEdit, onDelete, permissions = {} }) {
+function LeadActions({ row, onView, onEdit, onDelete, onComment, permissions = {} }) {
   /** Open the selected lead details dialog. @returns {void} */
   function handleView() { onView(row) }
   /** Open the selected lead editor. @returns {void} */
   function handleEdit() { onEdit(row) }
   /** Open the delete confirmation for the selected lead. @returns {void} */
   function handleDelete() { onDelete(row) }
+  /** Open the selected lead's comment timeline and entry form. @returns {void} */
+  function handleComment() { onComment(row) }
   return <div className="flex items-center gap-1 whitespace-nowrap">
     <button type="button" onClick={handleView} aria-label={`View ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><Eye size={16} /></button>
     <button type="button" onClick={handleEdit} disabled={permissions.canEdit === false} aria-label={`Edit ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={16} /></button>
-    <button type="button" onClick={handleDelete} disabled={permissions.canDelete === false} aria-label={`Delete ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40"><Trash2 size={16} /></button>
+    {permissions.canComment && <button type="button" onClick={handleComment} aria-label={`Add comment to ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><MessageSquare size={16} /></button>}
+    {!permissions.hideDelete && <button type="button" onClick={handleDelete} disabled={permissions.canDelete === false} aria-label={`Delete ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40"><Trash2 size={16} /></button>}
   </div>
 }
 
@@ -70,11 +79,11 @@ function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true,
 }
 
 /** Render filtered, sortable, paginated telecaller leads in the shared responsive data table. @param {{mode: string, rows: Array, users: Array, transferHistory: Array, onView: Function, onEdit: Function, onDelete: Function, onTransfer: Function}} props @returns {JSX.Element} */
-export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, permissions = {}, isTransferEligible }) {
+export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, onComment, permissions = {}, isTransferEligible }) {
   const [filters, setFilters] = useState({ query: '', status: '', priority: '', source: '', assignedUserId: '' })
   const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'leadId', direction: 'asc' })
   const [page, setPage] = useState(1)
-  const columns = mode === 'follow-up' ? FOLLOWUP_COLUMNS : mode === 'all' ? ALL_LEAD_COLUMNS : mode === 'outbound' ? OUTBOUND_COLUMNS : INBOUND_COLUMNS
+  const columns = mode === 'follow-up' ? FOLLOWUP_COLUMNS : mode === 'all' ? ALL_LEAD_COLUMNS : mode === 'counsellor' ? COUNSELLOR_COLUMNS : mode === 'outbound' ? OUTBOUND_COLUMNS : INBOUND_COLUMNS
   const statusOptions = mode === 'follow-up' ? FOLLOWUP_STATUS_OPTIONS : LEAD_STATUS_OPTIONS
   const filtered = filterTelecallerRows(rows, filters)
   const sorted = sortTelecallerRows(filtered, sort.key, sort.direction)
@@ -122,13 +131,15 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
     else if (key === 'fullName') content = <button type="button" onClick={openLead} className="text-left text-sm font-semibold text-slate-800 hover:text-indigo-700">{row.lead.fullName}</button>
     else if (key === 'phone') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.lead.phone}</span>
     else if (key === 'email') content = <span className="text-sm text-slate-600">{row.lead.email || '—'}</span>
+    else if (key === 'interestedProgram') content = <span className="text-sm text-slate-600">{row.lead.interestedProgram || '—'}</span>
+    else if (key === 'walkedInDate') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.lead.walkedInDate || '—'}</span>
     else if (key === 'leadSource') content = <span className="text-sm text-slate-600">{row.lead.leadSource}</span>
     else if (key === 'status') content = <StatusBadge status={row.status} />
     else if (key === 'priority') content = <PriorityBadge priority={row.lead.priority} />
     else if (key === 'assignedSalesperson') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.user.fullName}</span>
     else if (key === 'createdDate') content = <span className="whitespace-nowrap text-sm text-slate-500">{row.lead.createdDate}</span>
     else if (key === 'followUpDate' || key === 'followUpTime') content = <span className="whitespace-nowrap text-sm text-slate-600">{(row.followup ? row.followup[key] : row.lead[key]) || '—'}</span>
-    else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} permissions={permissions} />
+    else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} onComment={onComment} permissions={permissions} />
     else content = <TransferAction lead={row.lead} transferHistory={transferHistory} onTransfer={onTransfer} canTransfer={permissions.canTransfer !== false} isEligible={isTransferEligible} />
     /** Open details from the lead-name cell. @returns {void} */
     function openLead() { onView(row) }

@@ -31,3 +31,7 @@ The All Leads page reuses the shared lead table for global search, status/source
 ## Assignment, transfer, comments, and history
 
 Phase 7 adds an acting-staff selector to demonstrate role permissions on All Leads. Active Center Coordinators can assign/reassign leads to Telecallers or Counsellors; assigned Telecallers can transfer eligible leads to Counsellors (`Walked-in`), then assigned Counsellors can transfer them to Center Coordinators (`Registration`). Assigned staff and Coordinators can add timestamped comments. Audit history records actor IDs, action, previous/new values, date/time, and details in React state. The Registration-to-Closed workflow remains for Phase 9; no authentication, backend, or source JSON writes are used.
+
+## Counsellor
+
+The Counsellor route lists only Walked-in leads assigned to the selected active Counsellor. It reuses All Leads session state and shared lead table/details; the counselling editor records course interest, requirements, remarks, outcome, and optional follow-up scheduling. Comments, follow-up changes, and Counsellor-to-Coordinator transfers are recorded in session audit history; eligible transfers set status to Registration. Phase 3 seed leads are not assigned to Counsellors, so the initial queue is empty until a Telecaller handoff is completed in All Leads. No Coordinator workflow, Registration closure, backend, or source JSON updates are included.

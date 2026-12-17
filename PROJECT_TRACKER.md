@@ -79,3 +79,15 @@
 - [x] Run `npm run test` (43 tests passed), `npm run build`, and `npm run lint` successfully.
 - [x] Commit `c3cd685` and push Phase 7 to `origin/main`.
 - Pending issue: There is no authentication; the active mock staff identity selector demonstrates permissions only. Phase 4's live browser viewport check remains pending.
+
+## Phase 8 - Counsellor module
+
+- Status: Complete
+- [x] Add the Counsellor route and sidebar link with a queue scoped to active Counsellor-owned Walked-in leads; reuse the shared lead table's search, filters, sorting, pagination, and transfer column.
+- [x] Add a counselling editor for course/program, remarks, student requirements, outcome, and validated optional follow-up date/time.
+- [x] Reuse lead details, chronological comments, and normalized audit history; record counselling updates, comments, and follow-up scheduling/rescheduling in shared session state.
+- [x] Add role/status-validated Counsellor-to-Center Coordinator confirmation; update lead status to Registration and keep assignment, transfer, follow-up ownership, and history consistent.
+- [x] Add JSDoc, centralized exception logging, role/data/validation/follow-up/transfer tests, and rendered dashboard/modal coverage.
+- [x] Run `npm test` (50 tests passed), `npm run lint`, and `npm run build` successfully.
+- [x] Commit and push Phase 8 as a single delivery.
+- Pending data note: Phase 3 seed leads are not assigned to Counsellors, so the queue initially shows an empty state until a Telecaller handoff is completed in All Leads. Phase 4's live browser viewport check remains pending.

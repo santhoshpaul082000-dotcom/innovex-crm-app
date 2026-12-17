@@ -4,5 +4,6 @@ export const pageRoutes = [
   { path: '/telecaller/outbound', title: 'Outbound' },
   { path: '/telecaller/follow-up', title: 'Follow-up' },
   { path: '/leads', title: 'All Leads' },
+  { path: '/counsellor', title: 'Counsellor' },
   { path: '/pipeline', title: 'Pipeline' },
 ]
