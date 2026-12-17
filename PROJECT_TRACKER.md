@@ -65,4 +65,17 @@
 - [x] Add JSDoc, error logging, role/data utility tests, and rendered page/modal coverage.
 - [x] Run `npm run test` (36 tests passed), `npm run lint`, and `npm run build` successfully.
 - [x] Commit `554b868` and push Phase 6 to `origin/main`.
-- Pending issue: Authentication is out of scope; All Leads demonstrates permissions using the Center Coordinator mock identity. Phase 4's prior live browser viewport check remains pending.
+- Pending issue: Authentication is out of scope; All Leads demonstrates permissions using a selectable active mock staff identity. Phase 4's prior live browser viewport check remains pending.
+
+## Phase 7 - Lead assignment, transfer, comments, and history
+
+- Status: In progress
+- [x] Add Coordinator-only assignment/reassignment to active Telecallers or Counsellors and keep unfinished follow-up ownership aligned.
+- [x] Add sequential role-based transfer: assigned Telecaller to active Counsellor (`Walked-in`), then assigned Counsellor to active Center Coordinator (`Registration`); prevent stale, invalid, or duplicate handoffs.
+- [x] Add role-aware comments for staff assigned to a lead and Center Coordinators, with author name/role/date/time and empty states.
+- [x] Add normalized in-memory audit history for lead creation, assignment/reassignment, transfers, status changes, comments, and follow-up scheduling/rescheduling.
+- [x] Keep all updates session-only and remove related records on deletion; retain the Registration-to-Closed workflow for Phase 9.
+- [x] Add role/assignment/transfer/comment/history consistency tests and modal coverage.
+- [x] Run `npm run test` (43 tests passed), `npm run build`, and `npm run lint` successfully.
+- [ ] Commit and push Phase 7.
+- Pending issue: There is no authentication; the active mock staff identity selector demonstrates permissions only. Phase 4's live browser viewport check remains pending.

@@ -104,21 +104,32 @@ export function formatTelecallerDate(date) {
 export function createLeadTransfer({ lead, destinationUser, users, transferHistory, now = new Date() }) {
   /** Confirm the proposed recipient exists in the current staff data. @param {object} user @returns {boolean} */
   function isDestinationUser(user) { return user.userId === destinationUser?.userId }
+  const sourceUser = findStaffUser(users, lead?.assignedSalespersonId)
   const history = transferHistory || []
   if (!canTransferLead(lead, history)) throw new Error('This lead has already been transferred or is not eligible for transfer.')
+  if (!sourceUser?.active || sourceUser.role !== 'Telecaller') throw new Error('Only leads currently assigned to an active Telecaller can use this transfer path.')
   if (destinationUser?.role !== 'Counsellor' || !destinationUser.active || !users.some(isDestinationUser)) throw new Error('Choose an active counsellor to receive this lead.')
   const sourceUserId = lead.assignedSalespersonId
   const transfer = {
     transferId: getNextTransferId(history),
     leadId: lead.leadId,
     sourceUserId,
+    sourceRole: 'Telecaller',
     destinationRole: 'Counsellor',
     destinationUserId: destinationUser.userId,
     transferredByUserId: sourceUserId,
+    previousStatus: lead.leadStatus,
+    newStatus: 'Walked-in',
     transferDate: formatTelecallerDate(now),
     transferTime: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
   }
   return { lead: { ...lead, leadStatus: 'Walked-in', assignedSalespersonId: destinationUser.userId }, transfer }
+}
+
+/** Find a staff user record from the provided role data. @param {Array} users @param {string} userId @returns {object|null} */
+function findStaffUser(users, userId) {
+  for (const user of users) if (user.userId === userId) return user
+  return null
 }
 
 /** Generate a transfer ID that does not collide with existing history. @param {Array<object>} history @returns {string} */

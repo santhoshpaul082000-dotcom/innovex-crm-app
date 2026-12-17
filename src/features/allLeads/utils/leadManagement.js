@@ -2,7 +2,7 @@ import { buildLeadRows, formatTelecallerDate } from '../../telecaller/utils/tele
 
 const ROLE_PERMISSIONS = {
   Telecaller: { editAllFields: false, editSource: false, editAssignment: false, editStatus: false, deleteLead: false, addComment: true, transferLead: true },
-  Counsellor: { editAllFields: false, editSource: false, editAssignment: false, editStatus: true, deleteLead: false, addComment: true, transferLead: false },
+  Counsellor: { editAllFields: false, editSource: false, editAssignment: false, editStatus: false, deleteLead: false, addComment: true, transferLead: true },
   'Center Coordinator': { editAllFields: true, editSource: true, editAssignment: true, editStatus: true, deleteLead: true, addComment: true, transferLead: true },
 }
 
@@ -13,8 +13,8 @@ export function getLeadPermissions(role) {
 
 /** Return status values the active role may assign to a lead. @param {string} role @returns {Array<string>} */
 export function getAllowedLeadStatuses(role) {
-  if (role === 'Center Coordinator') return ['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
-  if (role === 'Counsellor') return ['Walked-in', 'Registration', 'Closed']
+  if (role === 'Center Coordinator') return ['New / Initial', 'Follow-up']
+  if (role === 'Counsellor') return []
   if (role === 'Telecaller') return ['New / Initial', 'Follow-up']
   return []
 }
@@ -42,9 +42,19 @@ export function filterAllLeadRows(rows, filters = {}) {
 }
 
 /** Create chronologically sortable audit events from source records and current session activity. @param {object} options @returns {Array<object>} */
-export function buildLeadTimeline({ lead, users, comments, followups, assignments, transfers, activity }) {
+export function buildLeadTimeline({ lead, users, comments = [], followups = [], assignments = [], transfers = [], activity = [], historyRecords = null }) {
   const usersById = new Map()
   for (const user of users) usersById.set(user.userId, user)
+  if (historyRecords) {
+    const historyEntries = []
+    for (const record of historyRecords) {
+      if (record.leadId !== lead.leadId) continue
+      const performer = usersById.get(record.performedByUserId)
+      const valueChange = record.previousValue || record.newValue ? ` ${record.previousValue || '—'} → ${record.newValue || '—'}.` : ''
+      historyEntries.push({ eventId: record.historyId, historyId: record.historyId, type: record.actionType, title: formatHistoryTitle(record.actionType), details: `${record.details || ''}${valueChange}`.trim(), userName: performer?.fullName || 'Innovex staff', userRole: performer?.role || 'Staff', performedByUserId: record.performedByUserId, previousValue: record.previousValue, newValue: record.newValue, eventDate: record.date, eventTime: record.time })
+    }
+    return sortTimeline(historyEntries)
+  }
   const entries = [{
     eventId: `created-${lead.leadId}`, type: 'created', title: 'Lead created', details: 'Lead added to Innovex CRM.',
     userName: 'Innovex CRM', eventDate: lead.createdDate, eventTime: '09:00',
@@ -73,7 +83,16 @@ export function buildLeadTimeline({ lead, users, comments, followups, assignment
   function compareEvents(first, second) {
     return `${first.eventDate} ${first.eventTime} ${first.eventId}`.localeCompare(`${second.eventDate} ${second.eventTime} ${second.eventId}`)
   }
-  return entries.sort(compareEvents).reverse()
+  return sortTimeline(entries)
+
+  /** Convert an audit action code into a readable activity heading. @param {string} type @returns {string} */
+  function formatHistoryTitle(type) {
+    /** Capitalize one word's first letter for the activity heading. @param {string} letter @returns {string} */
+    function capitalizeFirst(letter) { return letter.toUpperCase() }
+    return String(type).replaceAll('-', ' ').replace(/\b\w/g, capitalizeFirst)
+  }
+  /** Sort the timeline newest-first by local date/time while preserving its original records. @param {Array} items @returns {Array} */
+  function sortTimeline(items) { return [...items].sort(compareEvents).reverse() }
 }
 
 /** Generate a local audit record for an update using the current actor and clock. @param {object} options @returns {object} */
@@ -118,6 +137,7 @@ export function removeLeadReferences(collections, leadId) {
     comments: collections.comments.filter(belongsToOtherLead),
     assignments: collections.assignments.filter(belongsToOtherLead),
     transfers: collections.transfers.filter(belongsToOtherLead),
-    activity: collections.activity.filter(belongsToOtherLead),
+    history: (collections.history || []).filter(belongsToOtherLead),
+    activity: (collections.activity || []).filter(belongsToOtherLead),
   }
 }

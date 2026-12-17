@@ -26,4 +26,8 @@ Run `npm run test`, `npm run lint`, and `npm run build` to check the project.
 
 ## All Leads
 
-The All Leads page reuses the shared lead table for global search, status/source/priority/assignee filters, sorting, pagination, and separate transfer actions. Its detail view shows pipeline progress, chronologically ordered comments, and recent lead activity. Edits, comments, assignments, follow-up schedule changes, transfers, and delete cleanup update frontend session state only; Phase 3 JSON stays unchanged. The demo uses the Center Coordinator mock staff identity to show role-gated controls. No authentication or server-side authorization is implemented.
+The All Leads page reuses the shared lead table for global search, status/source/priority/assignee filters, sorting, pagination, and separate transfer actions. Its detail view shows pipeline progress, chronologically ordered comments, and recent lead activity. Edits, comments, assignments, follow-up schedule changes, transfers, and delete cleanup update frontend session state only; Phase 3 JSON stays unchanged. The demo uses a selectable mock staff identity to show role-gated controls. No authentication or server-side authorization is implemented.
+
+## Assignment, transfer, comments, and history
+
+Phase 7 adds an acting-staff selector to demonstrate role permissions on All Leads. Active Center Coordinators can assign/reassign leads to Telecallers or Counsellors; assigned Telecallers can transfer eligible leads to Counsellors (`Walked-in`), then assigned Counsellors can transfer them to Center Coordinators (`Registration`). Assigned staff and Coordinators can add timestamped comments. Audit history records actor IDs, action, previous/new values, date/time, and details in React state. The Registration-to-Closed workflow remains for Phase 9; no authentication, backend, or source JSON writes are used.

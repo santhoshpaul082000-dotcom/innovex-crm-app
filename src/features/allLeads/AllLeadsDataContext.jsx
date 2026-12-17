@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from 'react'
 import { assignments as initialAssignments, comments as initialComments, followups as initialFollowups, leads as initialLeads } from '../../utils/mockData.js'
+import { buildInitialLeadHistory } from './utils/leadWorkflows.js'
 
 const AllLeadsDataContext = createContext(null)
 
@@ -10,8 +11,8 @@ export function AllLeadsDataProvider({ children }) {
   const [comments, setComments] = useState(cloneComments)
   const [assignments, setAssignments] = useState(cloneAssignments)
   const [transfers, setTransfers] = useState([])
-  const [activity, setActivity] = useState([])
-  return <AllLeadsDataContext.Provider value={{ leads, setLeads, followups, setFollowups, comments, setComments, assignments, setAssignments, transfers, setTransfers, activity, setActivity }}>{children}</AllLeadsDataContext.Provider>
+  const [history, setHistory] = useState(() => buildInitialLeadHistory({ leads, assignments, followups, comments }))
+  return <AllLeadsDataContext.Provider value={{ leads, setLeads, followups, setFollowups, comments, setComments, assignments, setAssignments, transfers, setTransfers, history, setHistory }}>{children}</AllLeadsDataContext.Provider>
 }
 
 /** Read the cloned All Leads collections and state setters. @returns {object} */

@@ -57,18 +57,20 @@ function LeadActions({ row, onView, onEdit, onDelete, permissions = {} }) {
 }
 
 /** Render separate transfer-column actions and disable already transferred/ineligible leads. @param {{lead: object, transferHistory: Array, onTransfer: Function}} props @returns {JSX.Element} */
-function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true }) {
-  const transferred = transferHistory.some(isLeadTransferred)
+function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true, isEligible }) {
+  const transferred = !isEligible && transferHistory.some(isLeadTransferred)
   /** Find an audit record for this lead. @param {object} entry @returns {boolean} */
   function isLeadTransferred(entry) { return entry.leadId === lead.leadId }
   /** Open confirmation for a transfer-eligible lead. @returns {void} */
   function handleTransfer() { onTransfer(lead) }
-  const enabled = canTransfer && canTransferLead(lead, transferHistory)
-  return <button type="button" disabled={!enabled} title={transferred ? 'This lead has already been transferred.' : enabled ? 'Transfer to a counsellor' : 'Only new or follow-up leads can be transferred.'} onClick={handleTransfer} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400"><ArrowRightLeft size={14} />{transferred ? 'Transferred' : 'Transfer'}</button>
+  const eligible = isEligible ? isEligible(lead) : canTransferLead(lead, transferHistory)
+  const enabled = canTransfer && eligible
+  const title = transferred ? 'This lead has already been transferred.' : enabled ? 'Transfer to the next workflow role' : 'This lead is not eligible for transfer by the acting user.'
+  return <button type="button" disabled={!enabled} title={title} onClick={handleTransfer} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400"><ArrowRightLeft size={14} />{transferred ? 'Transferred' : 'Transfer'}</button>
 }
 
 /** Render filtered, sortable, paginated telecaller leads in the shared responsive data table. @param {{mode: string, rows: Array, users: Array, transferHistory: Array, onView: Function, onEdit: Function, onDelete: Function, onTransfer: Function}} props @returns {JSX.Element} */
-export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, permissions = {} }) {
+export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, permissions = {}, isTransferEligible }) {
   const [filters, setFilters] = useState({ query: '', status: '', priority: '', source: '', assignedUserId: '' })
   const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'leadId', direction: 'asc' })
   const [page, setPage] = useState(1)
@@ -127,7 +129,7 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
     else if (key === 'createdDate') content = <span className="whitespace-nowrap text-sm text-slate-500">{row.lead.createdDate}</span>
     else if (key === 'followUpDate' || key === 'followUpTime') content = <span className="whitespace-nowrap text-sm text-slate-600">{(row.followup ? row.followup[key] : row.lead[key]) || '—'}</span>
     else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} permissions={permissions} />
-    else content = <TransferAction lead={row.lead} transferHistory={transferHistory} onTransfer={onTransfer} canTransfer={permissions.canTransfer !== false} />
+    else content = <TransferAction lead={row.lead} transferHistory={transferHistory} onTransfer={onTransfer} canTransfer={permissions.canTransfer !== false} isEligible={isTransferEligible} />
     /** Open details from the lead-name cell. @returns {void} */
     function openLead() { onView(row) }
     return <td key={key} className="whitespace-nowrap border-t border-slate-100 px-4 py-3">{content}</td>

@@ -11,6 +11,7 @@ let AllLeadsPage
 let AllLeadDetailsModal
 let AllLeadEditModal
 let AllLeadsDataProvider
+let TransferLeadModal
 
 /** Load All Leads JSX via Vite to render real server-side page and modal markup. @returns {Promise<void>} */
 before(async function loadAllLeadComponents() {
@@ -19,6 +20,7 @@ before(async function loadAllLeadComponents() {
   ;({ default: AllLeadDetailsModal } = await viteServer.ssrLoadModule('/src/features/allLeads/components/AllLeadDetailsModal.jsx'))
   ;({ default: AllLeadEditModal } = await viteServer.ssrLoadModule('/src/features/allLeads/components/AllLeadEditModal.jsx'))
   ;({ AllLeadsDataProvider } = await viteServer.ssrLoadModule('/src/features/allLeads/AllLeadsDataContext.jsx'))
+  ;({ default: TransferLeadModal } = await viteServer.ssrLoadModule('/src/features/telecaller/components/TransferLeadModal.jsx'))
 })
 
 /** Close Vite's JSX transformer after All Leads component markup tests finish. @returns {Promise<void>} */
@@ -39,7 +41,8 @@ test('All Leads page renders complete lead table and filters', function testAllL
   assert.match(markup, /Filter by priority/)
   assert.match(markup, /Filter by salesperson/)
   assert.ok(markup.includes(`Showing 1-8 of ${leads.length}`))
-  assert.match(markup, /Viewing as Tara Nair/)
+  assert.match(markup, /Acting staff/)
+  assert.match(markup, /Tara Nair/)
 })
 
 /** Verify lead detail UI includes timeline, pipeline, role-aware comments, and quick action elements. */
@@ -63,4 +66,16 @@ test('All Leads editor applies role field restrictions', function testAllLeadEdi
   assert.match(markup, /Lead source<select disabled=""/)
   assert.match(markup, /Assigned salesperson<select disabled=""/)
   assert.match(markup, /Status<select class=/)
+})
+
+/** Verify the shared transfer dialog supports the Counsellor to Coordinator Registration handoff. */
+test('transfer confirmation shows the role-specific destination and resulting Registration status', function testCoordinatorHandoffModal() {
+  const coordinator = users.find(isCoordinator)
+  const markup = render(createElement(TransferLeadModal, { lead: { ...leads[0], leadStatus: 'Walked-in' }, recipients: [coordinator], destinationRole: 'Center Coordinator', nextStatus: 'Registration', error: '', onClose: noAction, onConfirm: noAction }))
+  assert.match(markup, /Transfer lead to Center Coordinator/)
+  assert.match(markup, /Receiving Center Coordinator/)
+  assert.match(markup, /Registration/)
+
+  /** Locate the active Center Coordinator fixture. @param {object} user @returns {boolean} */
+  function isCoordinator(user) { return user.role === 'Center Coordinator' && user.active }
 })

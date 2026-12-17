@@ -86,7 +86,7 @@ test('lead editor, deletion confirmation, and transfer confirmation render corre
   assert.match(editHtml, /Save lead/)
   assert.match(deleteHtml, /Delete lead/)
   assert.match(deleteHtml, new RegExp(lead.fullName))
-  assert.match(transferHtml, /Receiving counsellor/)
+  assert.match(transferHtml, /Receiving Counsellor/)
   assert.match(transferHtml, /Walked-in/)
   assert.equal(row.user.fullName, 'Asha Menon')
   assert.equal(canTransferLead(followupRow.lead, []), true)

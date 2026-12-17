@@ -4,6 +4,7 @@ import Input from '../../../components/common/Input.jsx'
 import Modal from '../../../components/common/Modal.jsx'
 import { normalizePhoneNumber, validateLeadDraft } from '../../telecaller/utils/telecallerData.js'
 import { getAllowedLeadStatuses } from '../utils/leadManagement.js'
+import { canTransitionLeadStatus } from '../utils/leadWorkflows.js'
 
 const SOURCES = ['Inbound', 'Outbound', 'Meta', 'Website', 'Referral']
 const STATUSES = ['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
@@ -37,7 +38,7 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
     const validation = validateLeadDraft(draft, lead, leads)
     const nextErrors = [...validation.errors]
     if (!SOURCES.includes(draft.leadSource)) nextErrors.push('Choose a valid lead source.')
-    if (!STATUSES.includes(draft.leadStatus) || (draft.leadStatus !== lead.leadStatus && !allowedStatuses.includes(draft.leadStatus))) nextErrors.push('Choose a status permitted for your role.')
+    if (!STATUSES.includes(draft.leadStatus) || !canTransitionLeadStatus({ role: permissions.role, previousStatus: lead.leadStatus, nextStatus: draft.leadStatus })) nextErrors.push('Choose a status permitted for your role.')
     if (!users.some(isSelectedAssignee)) nextErrors.push('Choose an active salesperson.')
     if (nextErrors.length) { setErrors(nextErrors); return }
     onSave(lead.leadId, { ...draft, fullName: draft.fullName.trim(), phone: normalizePhoneNumber(draft.phone), email: draft.email.trim() })
@@ -47,7 +48,7 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
   /** Render one dropdown option. @param {string} value @returns {JSX.Element} */
   function renderOption(value) { return <option key={value} value={value} disabled={value === lead?.leadStatus && !allowedStatuses.includes(value)}>{value}</option> }
   /** Keep active staff members in assignment options. @param {object} user @returns {boolean} */
-  function isActiveUser(user) { return user.active }
+  function isActiveUser(user) { return user.active && ['Telecaller', 'Counsellor'].includes(user.role) }
   /** Render one staff option. @param {object} user @returns {JSX.Element} */
   function renderUserOption(user) { return <option key={user.userId} value={user.userId}>{user.fullName} · {user.role}</option> }
   /** Render one field-level validation error. @param {string} error @returns {JSX.Element} */
