@@ -11,3 +11,7 @@
 - Keep frontend mock records as valid JSON files in `src/data/`; access them through `src/utils/mockData.js` rather than duplicating fixtures in components.
 - Use unique stable IDs per collection and valid foreign keys across users, leads, comments, follow-ups, assignments, and notifications. Keep dates in `YYYY-MM-DD`, times in 24-hour `HH:mm`, and timestamps in ISO 8601 format.
 - Use fictional names and contact details with `.example` email domains. Validate required fields, IDs, references, formats, and dashboard aggregates with `npm test` when changing mock data.
+- Keep Dashboard-only components and date/funnel derivation helpers in `src/features/dashboard/`; preserve the shared shell and existing non-dashboard routes.
+- Derive dashboard rows and summaries from the Phase 3 JSON and utilities. Sort cloned/derived records only, keep edits in memory, and never mutate source JSON.
+- Compare follow-up dates as local `YYYY-MM-DD` calendar values and validate inclusive date ranges before applying them. Use the centralized logger with filename, function, and context if dashboard data preparation fails.
+- Add JSDoc for every new dashboard function, including event handlers and data calculations. Keep dashboard filters, modal actions, and chart/table behavior covered by `npm run test`.

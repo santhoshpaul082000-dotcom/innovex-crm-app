@@ -13,3 +13,7 @@ The development log endpoint is `POST /__innovex-error-log` and is intended only
 ## Mock data
 
 Phase 3 sample records live in `src/data/*.json`, grouped by users, leads, comments, follow-ups, assignments, notifications, and dashboard summaries. Related foreign keys use stable IDs, and sample contact details use reserved `.example` email domains and fictional phone numbers. UI code can import JSON through `src/utils/mockData.js` for lookup, filtering, and lead history access. Run `npm test` to validate JSON syntax, IDs, references, date/time formats, and dashboard totals.
+
+## Dashboard
+
+The Dashboard route shows today's and overdue follow-ups, searchable lead details, phone links, and a local follow-up editor. Date filters update the call activity chart and lead conversion funnel from the existing Phase 3 mock records. Follow-up edits are kept in page state only and do not change the JSON fixtures or create a backend.
