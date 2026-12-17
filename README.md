@@ -17,3 +17,9 @@ Phase 3 sample records live in `src/data/*.json`, grouped by users, leads, comme
 ## Dashboard
 
 The Dashboard route shows today's and overdue follow-ups, searchable lead details, phone links, and a local follow-up editor. Date filters update the call activity chart and lead conversion funnel from the existing Phase 3 mock records. Follow-up edits are kept in page state only and do not change the JSON fixtures or create a backend.
+
+## Telecaller
+
+The Telecaller routes provide inbound, outbound, and follow-up lead tables with search, filters, sorting, pagination, and view/edit/delete actions. Outbound records can be previewed and imported from local CSV or XLSX files after column mapping and validation; duplicate phone numbers are flagged. Lead edits, imported rows, and Counsellor transfers update frontend state only. Transfers set eligible leads to `Walked-in` and retain transfer history for the current app session. The source JSON fixtures remain unchanged and no Meta integration or backend is used.
+
+Run `npm run test`, `npm run lint`, and `npm run build` to check the project.

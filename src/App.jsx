@@ -3,17 +3,23 @@ import AppLayout from './layouts/AppLayout.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import { pageRoutes } from './routes/pageRoutes.js'
+import InboundPage from './features/telecaller/pages/InboundPage.jsx'
+import OutboundPage from './features/telecaller/pages/OutboundPage.jsx'
+import FollowupPage from './features/telecaller/pages/FollowupPage.jsx'
+import { TelecallerDataProvider } from './features/telecaller/TelecallerDataContext.jsx'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
-          {pageRoutes.map((page) => <Route key={page.path} path={page.path} element={page.path === '/dashboard' ? <DashboardPage /> : <PlaceholderPage title={page.title} />} />)}
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Route>
-      </Routes>
+      <TelecallerDataProvider>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            {pageRoutes.map((page) => <Route key={page.path} path={page.path} element={page.path === '/dashboard' ? <DashboardPage /> : page.path === '/telecaller/inbound' ? <InboundPage /> : page.path === '/telecaller/outbound' ? <OutboundPage /> : page.path === '/telecaller/follow-up' ? <FollowupPage /> : <PlaceholderPage title={page.title} />} />)}
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Route>
+        </Routes>
+      </TelecallerDataProvider>
     </BrowserRouter>
   )
 }

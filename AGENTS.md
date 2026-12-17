@@ -15,3 +15,7 @@
 - Derive dashboard rows and summaries from the Phase 3 JSON and utilities. Sort cloned/derived records only, keep edits in memory, and never mutate source JSON.
 - Compare follow-up dates as local `YYYY-MM-DD` calendar values and validate inclusive date ranges before applying them. Use the centralized logger with filename, function, and context if dashboard data preparation fails.
 - Add JSDoc for every new dashboard function, including event handlers and data calculations. Keep dashboard filters, modal actions, and chart/table behavior covered by `npm run test`.
+- Keep Telecaller pages and shared telecaller-specific state/helpers inside `src/features/telecaller/`; reuse Phase 3 mock data and never mutate imported JSON fixtures.
+- Keep imported outbound records and lead edits/transfers in frontend application state only. Parse CSV/XLSX locally, validate mapped fields, normalize phone numbers for duplicate detection, and never call an external import API.
+- Add JSDoc for every new Telecaller function, including event handlers, parsing, validation, filtering, sorting, and transfer calculations. Log caught exceptions through the Phase 2 logger with filename, function, and context.
+- Telecaller transfers must select an active Counsellor, record transfer history in app state, set the lead status to `Walked-in`, and prevent duplicate or ineligible transfers. Cover import and table behaviors with `npm run test`.

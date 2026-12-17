@@ -38,3 +38,18 @@
 - [ ] Complete a live browser viewport and console check.
 - [x] Commit and push Phase 4.
 - Pending issue: Installed Chrome and Edge exit before returning page markup in this environment. The Vite SSR tests verify component markup, action callbacks, empty states, and responsive classes, but a live viewport/console check remains unavailable.
+
+## Phase 5 - Telecaller module
+
+- Status: In progress
+- [x] Add inbound, outbound, and follow-up routes backed by shared frontend state initialized from Phase 3 JSON.
+- [x] Add reusable lead tables with search, column filters, sorting, pagination, resolved salesperson names, and view/edit/delete actions.
+- [x] Add local CSV/XLSX import with file-size/row limits, column mapping, preview, field validation, and duplicate-phone detection.
+- [x] Add lead editing and deletion confirmation; keep changes in app state without modifying source JSON.
+- [x] Add follow-up status/date handling and rescheduling; add Counsellor transfer confirmation, eligibility checks, Walked-in status update, and in-memory transfer history.
+- [x] Extend lead details to show comments and available transfer history; route exceptions through the Phase 2 logger.
+- [x] Add JSDoc and document Phase 5 conventions.
+- [x] `npm run test` passed all 28 tests.
+- [x] Run `npm run test` (28 tests passed), `npm run lint`, and `npm run build`.
+- [ ] Commit and push Phase 5.
+- Pending issue: Phase 4's live browser viewport/console check remains unavailable in this environment; SSR/component and responsive-class coverage remains in place.
