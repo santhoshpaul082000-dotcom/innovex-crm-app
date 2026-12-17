@@ -9,3 +9,7 @@ The root React `ErrorBoundary` provides a friendly recovery screen for rendering
 A browser-only production app cannot append to a local `.log` file. In production the logger falls back to `console.error()` until a logging destination is configured. The development log is local and ignored by Git; do not send passwords, tokens, or authentication data in error messages or context.
 
 The development log endpoint is `POST /__innovex-error-log` and is intended only for local Vite use.
+
+## Mock data
+
+Phase 3 sample records live in `src/data/*.json`, grouped by users, leads, comments, follow-ups, assignments, notifications, and dashboard summaries. Related foreign keys use stable IDs, and sample contact details use reserved `.example` email domains and fictional phone numbers. UI code can import JSON through `src/utils/mockData.js` for lookup, filtering, and lead history access. Run `npm test` to validate JSON syntax, IDs, references, date/time formats, and dashboard totals.

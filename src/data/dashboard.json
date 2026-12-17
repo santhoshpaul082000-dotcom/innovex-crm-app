@@ -1,0 +1,81 @@
+{
+  "callTotals": {
+    "inboundCalls": 42,
+    "outboundCalls": 56,
+    "followUpCalls": 38,
+    "totalCalls": 136
+  },
+  "leadConversionFunnel": [
+    {
+      "stage": "All Leads",
+      "count": 36
+    },
+    {
+      "stage": "Contacted",
+      "count": 28
+    },
+    {
+      "stage": "Walked-in",
+      "count": 17
+    },
+    {
+      "stage": "Registration",
+      "count": 11
+    },
+    {
+      "stage": "Closed",
+      "count": 6
+    }
+  ],
+  "callActivity": [
+    {
+      "date": "2026-12-11",
+      "inboundCalls": 5,
+      "outboundCalls": 7,
+      "followUpCalls": 4,
+      "totalCalls": 16
+    },
+    {
+      "date": "2026-12-12",
+      "inboundCalls": 8,
+      "outboundCalls": 9,
+      "followUpCalls": 6,
+      "totalCalls": 23
+    },
+    {
+      "date": "2026-12-13",
+      "inboundCalls": 4,
+      "outboundCalls": 11,
+      "followUpCalls": 5,
+      "totalCalls": 20
+    },
+    {
+      "date": "2026-12-14",
+      "inboundCalls": 6,
+      "outboundCalls": 8,
+      "followUpCalls": 7,
+      "totalCalls": 21
+    },
+    {
+      "date": "2026-12-15",
+      "inboundCalls": 7,
+      "outboundCalls": 6,
+      "followUpCalls": 4,
+      "totalCalls": 17
+    },
+    {
+      "date": "2026-12-16",
+      "inboundCalls": 5,
+      "outboundCalls": 8,
+      "followUpCalls": 6,
+      "totalCalls": 19
+    },
+    {
+      "date": "2026-12-17",
+      "inboundCalls": 7,
+      "outboundCalls": 7,
+      "followUpCalls": 6,
+      "totalCalls": 20
+    }
+  ]
+}

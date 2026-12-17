@@ -1,0 +1,92 @@
+[
+  {
+    "notificationId": "N-001",
+    "recipientUserId": "U001",
+    "title": "Follow-up due today",
+    "message": "A follow-up is scheduled for Ananya Sharma.",
+    "notificationType": "follow-up",
+    "read": true,
+    "createdAt": "2026-12-15T09:00:00+05:30"
+  },
+  {
+    "notificationId": "N-002",
+    "recipientUserId": "U002",
+    "title": "Lead assignment updated",
+    "message": "Lead L-2026-003 was added to your queue.",
+    "notificationType": "assignment",
+    "read": false,
+    "createdAt": "2026-12-16T10:30:00+05:30"
+  },
+  {
+    "notificationId": "N-003",
+    "recipientUserId": "U003",
+    "title": "New inbound lead",
+    "message": "A new referral enquiry is ready for review.",
+    "notificationType": "lead",
+    "read": false,
+    "createdAt": "2026-12-17T11:00:00+05:30"
+  },
+  {
+    "notificationId": "N-004",
+    "recipientUserId": "U004",
+    "title": "Follow-up due today",
+    "message": "A follow-up is scheduled for Aditya Rao.",
+    "notificationType": "follow-up",
+    "read": true,
+    "createdAt": "2026-12-15T12:30:00+05:30"
+  },
+  {
+    "notificationId": "N-005",
+    "recipientUserId": "U005",
+    "title": "Lead assignment updated",
+    "message": "Lead L-2026-006 was added to your queue.",
+    "notificationType": "assignment",
+    "read": false,
+    "createdAt": "2026-12-16T13:00:00+05:30"
+  },
+  {
+    "notificationId": "N-006",
+    "recipientUserId": "U006",
+    "title": "New inbound lead",
+    "message": "A new meta enquiry is ready for review.",
+    "notificationType": "lead",
+    "read": false,
+    "createdAt": "2026-12-17T14:30:00+05:30"
+  },
+  {
+    "notificationId": "N-007",
+    "recipientUserId": "U007",
+    "title": "Follow-up due today",
+    "message": "A follow-up is scheduled for Myra Nair.",
+    "notificationType": "follow-up",
+    "read": true,
+    "createdAt": "2026-12-15T15:00:00+05:30"
+  },
+  {
+    "notificationId": "N-008",
+    "recipientUserId": "U008",
+    "title": "Lead assignment updated",
+    "message": "Lead L-2026-009 was added to your queue.",
+    "notificationType": "assignment",
+    "read": false,
+    "createdAt": "2026-12-16T16:30:00+05:30"
+  },
+  {
+    "notificationId": "N-009",
+    "recipientUserId": "U001",
+    "title": "New inbound lead",
+    "message": "A new inbound enquiry is ready for review.",
+    "notificationType": "lead",
+    "read": false,
+    "createdAt": "2026-12-17T09:00:00+05:30"
+  },
+  {
+    "notificationId": "N-010",
+    "recipientUserId": "U002",
+    "title": "Follow-up due today",
+    "message": "A follow-up is scheduled for Krish Verma.",
+    "notificationType": "follow-up",
+    "read": true,
+    "createdAt": "2026-12-15T10:30:00+05:30"
+  }
+]

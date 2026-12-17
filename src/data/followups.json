@@ -1,0 +1,272 @@
+[
+  {
+    "followUpId": "F-001",
+    "leadId": "L-2026-001",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-14",
+    "followUpTime": "09:00",
+    "status": "Completed",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-002",
+    "leadId": "L-2026-002",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-15",
+    "followUpTime": "10:30",
+    "status": "Expired",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-003",
+    "leadId": "L-2026-003",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-16",
+    "followUpTime": "11:00",
+    "status": "Expired",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-004",
+    "leadId": "L-2026-004",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "12:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-005",
+    "leadId": "L-2026-005",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "13:00",
+    "status": "Completed",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-006",
+    "leadId": "L-2026-006",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-18",
+    "followUpTime": "14:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-007",
+    "leadId": "L-2026-007",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-19",
+    "followUpTime": "15:00",
+    "status": "Pending",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-008",
+    "leadId": "L-2026-008",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-20",
+    "followUpTime": "16:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-009",
+    "leadId": "L-2026-009",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-21",
+    "followUpTime": "09:00",
+    "status": "Pending",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-010",
+    "leadId": "L-2026-010",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-22",
+    "followUpTime": "10:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-011",
+    "leadId": "L-2026-011",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-14",
+    "followUpTime": "11:00",
+    "status": "Expired",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-012",
+    "leadId": "L-2026-012",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-15",
+    "followUpTime": "12:30",
+    "status": "Expired",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-013",
+    "leadId": "L-2026-013",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-16",
+    "followUpTime": "13:00",
+    "status": "Completed",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-014",
+    "leadId": "L-2026-014",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "14:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-015",
+    "leadId": "L-2026-015",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "15:00",
+    "status": "Completed",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-016",
+    "leadId": "L-2026-016",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-18",
+    "followUpTime": "16:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-017",
+    "leadId": "L-2026-017",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-19",
+    "followUpTime": "09:00",
+    "status": "Pending",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-018",
+    "leadId": "L-2026-018",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-20",
+    "followUpTime": "10:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-019",
+    "leadId": "L-2026-019",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-21",
+    "followUpTime": "11:00",
+    "status": "Pending",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-020",
+    "leadId": "L-2026-020",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-22",
+    "followUpTime": "12:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-021",
+    "leadId": "L-2026-021",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-14",
+    "followUpTime": "13:00",
+    "status": "Expired",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-022",
+    "leadId": "L-2026-022",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-15",
+    "followUpTime": "14:30",
+    "status": "Completed",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-023",
+    "leadId": "L-2026-023",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-16",
+    "followUpTime": "15:00",
+    "status": "Expired",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-024",
+    "leadId": "L-2026-024",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "16:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-025",
+    "leadId": "L-2026-025",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-17",
+    "followUpTime": "09:00",
+    "status": "Completed",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-026",
+    "leadId": "L-2026-026",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-18",
+    "followUpTime": "10:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  },
+  {
+    "followUpId": "F-027",
+    "leadId": "L-2026-027",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-19",
+    "followUpTime": "11:00",
+    "status": "Pending",
+    "notes": "Discuss fee options and batch dates."
+  },
+  {
+    "followUpId": "F-028",
+    "leadId": "L-2026-028",
+    "assignedUserId": "U001",
+    "followUpDate": "2026-12-20",
+    "followUpTime": "12:30",
+    "status": "Pending",
+    "notes": "Reconnect after the requested research period."
+  },
+  {
+    "followUpId": "F-029",
+    "leadId": "L-2026-029",
+    "assignedUserId": "U002",
+    "followUpDate": "2026-12-21",
+    "followUpTime": "13:00",
+    "status": "Pending",
+    "notes": "Confirm counselling availability."
+  },
+  {
+    "followUpId": "F-030",
+    "leadId": "L-2026-030",
+    "assignedUserId": "U003",
+    "followUpDate": "2026-12-22",
+    "followUpTime": "14:30",
+    "status": "Pending",
+    "notes": "Check whether the prospect reviewed the syllabus."
+  }
+]

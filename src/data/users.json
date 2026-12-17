@@ -1,0 +1,74 @@
+[
+  {
+    "userId": "U001",
+    "fullName": "Asha Menon",
+    "email": "asha.menon@innovex.example",
+    "phone": "+91 90000 09001",
+    "role": "Telecaller",
+    "avatar": "https://i.pravatar.cc/150?img=1",
+    "active": true
+  },
+  {
+    "userId": "U002",
+    "fullName": "Rohan Kulkarni",
+    "email": "rohan.kulkarni@innovex.example",
+    "phone": "+91 90000 09002",
+    "role": "Telecaller",
+    "avatar": "https://i.pravatar.cc/150?img=2",
+    "active": true
+  },
+  {
+    "userId": "U003",
+    "fullName": "Meera Iyer",
+    "email": "meera.iyer@innovex.example",
+    "phone": "+91 90000 09003",
+    "role": "Telecaller",
+    "avatar": "https://i.pravatar.cc/150?img=3",
+    "active": true
+  },
+  {
+    "userId": "U004",
+    "fullName": "Kabir Shah",
+    "email": "kabir.shah@innovex.example",
+    "phone": "+91 90000 09004",
+    "role": "Counsellor",
+    "avatar": "https://i.pravatar.cc/150?img=4",
+    "active": true
+  },
+  {
+    "userId": "U005",
+    "fullName": "Nisha Reddy",
+    "email": "nisha.reddy@innovex.example",
+    "phone": "+91 90000 09005",
+    "role": "Counsellor",
+    "avatar": "https://i.pravatar.cc/150?img=5",
+    "active": true
+  },
+  {
+    "userId": "U006",
+    "fullName": "Dev Patel",
+    "email": "dev.patel@innovex.example",
+    "phone": "+91 90000 09006",
+    "role": "Counsellor",
+    "avatar": "https://i.pravatar.cc/150?img=6",
+    "active": true
+  },
+  {
+    "userId": "U007",
+    "fullName": "Tara Nair",
+    "email": "tara.nair@innovex.example",
+    "phone": "+91 90000 09007",
+    "role": "Center Coordinator",
+    "avatar": "https://i.pravatar.cc/150?img=7",
+    "active": true
+  },
+  {
+    "userId": "U008",
+    "fullName": "Arjun Bose",
+    "email": "arjun.bose@innovex.example",
+    "phone": "+91 90000 09008",
+    "role": "Center Coordinator",
+    "avatar": "https://i.pravatar.cc/150?img=8",
+    "active": false
+  }
+]

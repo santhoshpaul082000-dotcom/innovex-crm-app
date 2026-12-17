@@ -1,0 +1,218 @@
+[
+  {
+    "assignmentId": "A-001",
+    "leadId": "L-2026-001",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-05",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-002",
+    "leadId": "L-2026-002",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-06",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-003",
+    "leadId": "L-2026-003",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-07",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-004",
+    "leadId": "L-2026-004",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-08",
+    "reason": "Moved to the available telecaller queue."
+  },
+  {
+    "assignmentId": "A-005",
+    "leadId": "L-2026-005",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-09",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-006",
+    "leadId": "L-2026-006",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-10",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-007",
+    "leadId": "L-2026-007",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-11",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-008",
+    "leadId": "L-2026-008",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-12",
+    "reason": "Moved to the available telecaller queue."
+  },
+  {
+    "assignmentId": "A-009",
+    "leadId": "L-2026-009",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-13",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-010",
+    "leadId": "L-2026-010",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-14",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-011",
+    "leadId": "L-2026-011",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-15",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-012",
+    "leadId": "L-2026-012",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-16",
+    "reason": "Moved to the available telecaller queue."
+  },
+  {
+    "assignmentId": "A-013",
+    "leadId": "L-2026-013",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-05",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-014",
+    "leadId": "L-2026-014",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-06",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-015",
+    "leadId": "L-2026-015",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-07",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-016",
+    "leadId": "L-2026-016",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-08",
+    "reason": "Moved to the available telecaller queue."
+  },
+  {
+    "assignmentId": "A-017",
+    "leadId": "L-2026-017",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-09",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-018",
+    "leadId": "L-2026-018",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-10",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-019",
+    "leadId": "L-2026-019",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-11",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-020",
+    "leadId": "L-2026-020",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-12",
+    "reason": "Moved to the available telecaller queue."
+  },
+  {
+    "assignmentId": "A-021",
+    "leadId": "L-2026-021",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-13",
+    "reason": "Balanced new inbound enquiries across the calling team."
+  },
+  {
+    "assignmentId": "A-022",
+    "leadId": "L-2026-022",
+    "assignedFromUserId": "U002",
+    "assignedToUserId": "U001",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-14",
+    "reason": "Reassigned for language and course familiarity."
+  },
+  {
+    "assignmentId": "A-023",
+    "leadId": "L-2026-023",
+    "assignedFromUserId": "U003",
+    "assignedToUserId": "U002",
+    "assignedByUserId": "U007",
+    "assignmentDate": "2026-12-15",
+    "reason": "Adjusted workload for timely follow-up."
+  },
+  {
+    "assignmentId": "A-024",
+    "leadId": "L-2026-024",
+    "assignedFromUserId": "U001",
+    "assignedToUserId": "U003",
+    "assignedByUserId": "U008",
+    "assignmentDate": "2026-12-16",
+    "reason": "Moved to the available telecaller queue."
+  }
+]

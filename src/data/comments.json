@@ -1,0 +1,242 @@
+[
+  {
+    "commentId": "C-001",
+    "leadId": "L-2026-001",
+    "userId": "U004",
+    "commentText": "Shared the program outline and answered initial questions.",
+    "createdDate": "2026-12-10",
+    "createdTime": "10:45"
+  },
+  {
+    "commentId": "C-002",
+    "leadId": "L-2026-002",
+    "userId": "U005",
+    "commentText": "Prospect asked to reconnect after reviewing the details.",
+    "createdDate": "2026-12-11",
+    "createdTime": "11:15"
+  },
+  {
+    "commentId": "C-003",
+    "leadId": "L-2026-003",
+    "userId": "U006",
+    "commentText": "Counselling slot offered for the upcoming week.",
+    "createdDate": "2026-12-12",
+    "createdTime": "12:45"
+  },
+  {
+    "commentId": "C-004",
+    "leadId": "L-2026-004",
+    "userId": "U007",
+    "commentText": "Confirmed preferred contact time and learning format.",
+    "createdDate": "2026-12-13",
+    "createdTime": "13:15"
+  },
+  {
+    "commentId": "C-005",
+    "leadId": "L-2026-005",
+    "userId": "U008",
+    "commentText": "Discussed prerequisites and expected weekly commitment.",
+    "createdDate": "2026-12-14",
+    "createdTime": "14:45"
+  },
+  {
+    "commentId": "C-006",
+    "leadId": "L-2026-006",
+    "userId": "U001",
+    "commentText": "Follow-up completed; prospect is comparing options.",
+    "createdDate": "2026-12-15",
+    "createdTime": "15:15"
+  },
+  {
+    "commentId": "C-007",
+    "leadId": "L-2026-007",
+    "userId": "U002",
+    "commentText": "Shared the program outline and answered initial questions.",
+    "createdDate": "2026-12-16",
+    "createdTime": "16:45"
+  },
+  {
+    "commentId": "C-008",
+    "leadId": "L-2026-008",
+    "userId": "U003",
+    "commentText": "Prospect asked to reconnect after reviewing the details.",
+    "createdDate": "2026-12-17",
+    "createdTime": "17:15"
+  },
+  {
+    "commentId": "C-009",
+    "leadId": "L-2026-009",
+    "userId": "U004",
+    "commentText": "Counselling slot offered for the upcoming week.",
+    "createdDate": "2026-12-10",
+    "createdTime": "10:45"
+  },
+  {
+    "commentId": "C-010",
+    "leadId": "L-2026-010",
+    "userId": "U005",
+    "commentText": "Confirmed preferred contact time and learning format.",
+    "createdDate": "2026-12-11",
+    "createdTime": "11:15"
+  },
+  {
+    "commentId": "C-011",
+    "leadId": "L-2026-011",
+    "userId": "U006",
+    "commentText": "Discussed prerequisites and expected weekly commitment.",
+    "createdDate": "2026-12-12",
+    "createdTime": "12:45"
+  },
+  {
+    "commentId": "C-012",
+    "leadId": "L-2026-012",
+    "userId": "U007",
+    "commentText": "Follow-up completed; prospect is comparing options.",
+    "createdDate": "2026-12-13",
+    "createdTime": "13:15"
+  },
+  {
+    "commentId": "C-013",
+    "leadId": "L-2026-013",
+    "userId": "U008",
+    "commentText": "Shared the program outline and answered initial questions.",
+    "createdDate": "2026-12-14",
+    "createdTime": "14:45"
+  },
+  {
+    "commentId": "C-014",
+    "leadId": "L-2026-014",
+    "userId": "U001",
+    "commentText": "Prospect asked to reconnect after reviewing the details.",
+    "createdDate": "2026-12-15",
+    "createdTime": "15:15"
+  },
+  {
+    "commentId": "C-015",
+    "leadId": "L-2026-015",
+    "userId": "U002",
+    "commentText": "Counselling slot offered for the upcoming week.",
+    "createdDate": "2026-12-16",
+    "createdTime": "16:45"
+  },
+  {
+    "commentId": "C-016",
+    "leadId": "L-2026-016",
+    "userId": "U003",
+    "commentText": "Confirmed preferred contact time and learning format.",
+    "createdDate": "2026-12-17",
+    "createdTime": "17:15"
+  },
+  {
+    "commentId": "C-017",
+    "leadId": "L-2026-017",
+    "userId": "U004",
+    "commentText": "Discussed prerequisites and expected weekly commitment.",
+    "createdDate": "2026-12-10",
+    "createdTime": "10:45"
+  },
+  {
+    "commentId": "C-018",
+    "leadId": "L-2026-018",
+    "userId": "U005",
+    "commentText": "Follow-up completed; prospect is comparing options.",
+    "createdDate": "2026-12-11",
+    "createdTime": "11:15"
+  },
+  {
+    "commentId": "C-019",
+    "leadId": "L-2026-019",
+    "userId": "U006",
+    "commentText": "Shared the program outline and answered initial questions.",
+    "createdDate": "2026-12-12",
+    "createdTime": "12:45"
+  },
+  {
+    "commentId": "C-020",
+    "leadId": "L-2026-020",
+    "userId": "U007",
+    "commentText": "Prospect asked to reconnect after reviewing the details.",
+    "createdDate": "2026-12-13",
+    "createdTime": "13:15"
+  },
+  {
+    "commentId": "C-021",
+    "leadId": "L-2026-001",
+    "userId": "U008",
+    "commentText": "Counselling slot offered for the upcoming week.",
+    "createdDate": "2026-12-14",
+    "createdTime": "14:45"
+  },
+  {
+    "commentId": "C-022",
+    "leadId": "L-2026-002",
+    "userId": "U001",
+    "commentText": "Confirmed preferred contact time and learning format.",
+    "createdDate": "2026-12-15",
+    "createdTime": "15:15"
+  },
+  {
+    "commentId": "C-023",
+    "leadId": "L-2026-003",
+    "userId": "U002",
+    "commentText": "Discussed prerequisites and expected weekly commitment.",
+    "createdDate": "2026-12-16",
+    "createdTime": "16:45"
+  },
+  {
+    "commentId": "C-024",
+    "leadId": "L-2026-004",
+    "userId": "U003",
+    "commentText": "Follow-up completed; prospect is comparing options.",
+    "createdDate": "2026-12-17",
+    "createdTime": "17:15"
+  },
+  {
+    "commentId": "C-025",
+    "leadId": "L-2026-005",
+    "userId": "U004",
+    "commentText": "Shared the program outline and answered initial questions.",
+    "createdDate": "2026-12-10",
+    "createdTime": "10:45"
+  },
+  {
+    "commentId": "C-026",
+    "leadId": "L-2026-006",
+    "userId": "U005",
+    "commentText": "Prospect asked to reconnect after reviewing the details.",
+    "createdDate": "2026-12-11",
+    "createdTime": "11:15"
+  },
+  {
+    "commentId": "C-027",
+    "leadId": "L-2026-007",
+    "userId": "U006",
+    "commentText": "Counselling slot offered for the upcoming week.",
+    "createdDate": "2026-12-12",
+    "createdTime": "12:45"
+  },
+  {
+    "commentId": "C-028",
+    "leadId": "L-2026-008",
+    "userId": "U007",
+    "commentText": "Confirmed preferred contact time and learning format.",
+    "createdDate": "2026-12-13",
+    "createdTime": "13:15"
+  },
+  {
+    "commentId": "C-029",
+    "leadId": "L-2026-009",
+    "userId": "U008",
+    "commentText": "Discussed prerequisites and expected weekly commitment.",
+    "createdDate": "2026-12-14",
+    "createdTime": "14:45"
+  },
+  {
+    "commentId": "C-030",
+    "leadId": "L-2026-010",
+    "userId": "U001",
+    "commentText": "Follow-up completed; prospect is comparing options.",
+    "createdDate": "2026-12-15",
+    "createdTime": "15:15"
+  }
+]

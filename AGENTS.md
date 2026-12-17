@@ -8,3 +8,6 @@
 - Production browser logging falls back to `console.error()` until a logging destination is configured. A browser cannot append directly to a local file.
 - Keep error context useful while excluding passwords, tokens, secrets, and authentication data. Logging must be best-effort and must not crash the app.
 - Run `npm run build` and `npm run lint` after implementation changes. Record actual completion status in `PROJECT_TRACKER.md`.
+- Keep frontend mock records as valid JSON files in `src/data/`; access them through `src/utils/mockData.js` rather than duplicating fixtures in components.
+- Use unique stable IDs per collection and valid foreign keys across users, leads, comments, follow-ups, assignments, and notifications. Keep dates in `YYYY-MM-DD`, times in 24-hour `HH:mm`, and timestamps in ISO 8601 format.
+- Use fictional names and contact details with `.example` email domains. Validate required fields, IDs, references, formats, and dashboard aggregates with `npm test` when changing mock data.
