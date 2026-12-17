@@ -1,17 +1,11 @@
-# React + Vite
+# Innovex CRM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Innovex CRM is a frontend-only React, Vite, and Tailwind CSS application. Start the development server with `npm run dev`; create a production build with `npm run build`.
 
-Currently, two official plugins are available:
+## Error handling and logging
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The root React `ErrorBoundary` provides a friendly recovery screen for rendering failures. Global JavaScript errors and unhandled promise rejections are collected by `src/utils/logger.js`. During development, reports are sent to a Vite-only middleware and appended to `logs/application.log`. The endpoint is registered only by Vite's `serve` command and is absent from production builds. Logging failures are best-effort and do not interrupt rendering.
 
-## React Compiler
+A browser-only production app cannot append to a local `.log` file. In production the logger falls back to `console.error()` until a logging destination is configured. The development log is local and ignored by Git; do not send passwords, tokens, or authentication data in error messages or context.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# innovex-crm-app" 
+The development log endpoint is `POST /__innovex-error-log` and is intended only for local Vite use.
