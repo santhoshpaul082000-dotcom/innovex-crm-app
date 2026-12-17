@@ -38,3 +38,5 @@
 - Keep assigned salesperson information available in lead details and assignment/edit controls, but omit it as a column from shared lead and follow-up tables.
 - Display the legacy persisted `New / Initial` status as `New Lead` across user-facing labels and filters. Keep compatibility helpers for comparisons and transitions; do not rewrite imported Phase 3 JSON fixtures solely to rename this label.
 - Keep the Dashboard in one responsive framed surface, with follow-up sections before analytics panels and two columns at wide breakpoints. Maintain responsive internal scrolling for tall dialogs such as outbound imports.
+- Keep Pipeline grouping, filtering, and move authorization inside `src/features/pipeline/`. Use the shared All Leads provider for lead updates and audit history; do not mutate JSON fixtures.
+- Pipeline moves must use existing status-transition permissions, transfer confirmation and assignment/history helpers, and Coordinator closure confirmation. Keep drag-and-drop and keyboard/select movement on the same validated handler; cover stage grouping, role authorization, and shared rendered board with tests.

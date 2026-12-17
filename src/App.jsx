@@ -12,6 +12,7 @@ import { AllLeadsDataProvider } from './features/allLeads/AllLeadsDataContext.js
 import CounsellorPage from './features/counsellor/pages/CounsellorPage.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import CoordinatorPage from './features/coordinator/pages/CoordinatorPage.jsx'
+import PipelinePage from './features/pipeline/pages/PipelinePage.jsx'
 
 export default function App() {
   return (
@@ -21,7 +22,7 @@ export default function App() {
         <AllLeadsDataProvider><Routes>
           <Route element={<AppLayout />}>
             <Route index element={<Navigate to="/dashboard" replace />} />
-            {pageRoutes.map((page) => <Route key={page.path} path={page.path} element={page.path === '/dashboard' ? <DashboardPage /> : page.path === '/telecaller/inbound' ? <InboundPage /> : page.path === '/telecaller/outbound' ? <OutboundPage /> : page.path === '/telecaller/follow-up' ? <FollowupPage /> : page.path === '/leads' ? <AllLeadsPage /> : page.path === '/counsellor' ? <CounsellorPage /> : page.path === '/coordinator' ? <CoordinatorPage /> : <PlaceholderPage title={page.title} />} />)}
+            {pageRoutes.map((page) => <Route key={page.path} path={page.path} element={page.path === '/dashboard' ? <DashboardPage /> : page.path === '/telecaller/inbound' ? <InboundPage /> : page.path === '/telecaller/outbound' ? <OutboundPage /> : page.path === '/telecaller/follow-up' ? <FollowupPage /> : page.path === '/leads' ? <AllLeadsPage /> : page.path === '/counsellor' ? <CounsellorPage /> : page.path === '/coordinator' ? <CoordinatorPage /> : page.path === '/pipeline' ? <PipelinePage /> : <PlaceholderPage title={page.title} />} />)}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
         </Routes></AllLeadsDataProvider>

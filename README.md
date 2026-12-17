@@ -43,3 +43,7 @@ The Center Coordinator route lists Registration leads with searchable/filterable
 ## Dashboard and lead display updates
 
 The dashboard uses a unified framed layout with follow-up tables above call activity and the lead conversion funnel, arranged in responsive two-column sections on wide screens. Assigned staff remains editable and available in lead details, while assignment columns are omitted from lead tables. Legacy `New / Initial` fixture values are displayed and filtered as `New Lead` without rewriting the source JSON. The outbound CSV/XLSX import dialog uses a taller, internally scrollable responsive viewport so its controls remain accessible.
+
+## Pipeline
+
+The Pipeline board groups the shared session leads into New Lead, Follow-up, Walked-in, Registration, and Closed columns. Search, priority, and source filters work across stages. Drag-and-drop and accessible move selectors share the existing role/status checks: handoffs and lead closure require their existing confirmation flows, and all changes update All Leads, follow-ups, assignments, and audit history through shared frontend state.

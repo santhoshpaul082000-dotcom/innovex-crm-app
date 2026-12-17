@@ -115,3 +115,13 @@
 - [x] Add focused status compatibility and modal viewport tests; preserve source JSON.
 - [x] Run `npm test` (61 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
 - Pending issue: A live browser viewport/console inspection is not available in the configured environment; responsive server-rendered markup checks cover the changed surfaces.
+
+## Phase 11 - Pipeline module
+
+- Status: Complete
+- [x] Add the five-stage responsive Kanban board using shared lead state, search, source and priority filters, lead details, and active mock actor selection.
+- [x] Add drag-and-drop and accessible stage selection; enforce role/status permissions and reuse transfer and Registration closure confirmations.
+- [x] Synchronize status, assignment, pending follow-ups, and audit history with All Leads session state.
+- [x] Add grouping/filter, role-permission, and server-rendered responsive board tests.
+- [x] Run `npm test` (65 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
+- Pending issues: Browser-based drag interaction could not be exercised in this environment; drag event wiring is covered by markup, and the same move handler is used by the accessible stage selector.

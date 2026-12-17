@@ -15,10 +15,11 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
         <NavLink to="/dashboard" className={linkStyle} onClick={() => setMobileOpen(false)}><LayoutDashboard size={18} />{!collapsed && 'Dashboard'}</NavLink>
         <button onClick={() => setTelecallerOpen(!telecallerOpen)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${pathname.startsWith('/telecaller') ? 'text-indigo-700' : 'text-slate-600 hover:bg-slate-100'}`}><UsersRound size={18} />{!collapsed && <><span className="flex-1 text-left">Telecaller</span><ChevronDown size={15} className={`transition ${telecallerOpen ? 'rotate-180' : ''}`} /></>}</button>
         {!collapsed && telecallerOpen && <div className="ml-5 space-y-1 border-l border-slate-200 pl-3">{[['Inbound','/telecaller/inbound'],['Outbound','/telecaller/outbound'],['Follow-up','/telecaller/follow-up']].map(([label,path]) => <NavLink key={path} to={path} onClick={() => setMobileOpen(false)} className={linkStyle}>{label}</NavLink>)}</div>}
-        <NavLink to="/leads" className={linkStyle} onClick={() => setMobileOpen(false)}><Activity size={18} />{!collapsed && 'All Leads'}</NavLink>
         <NavLink to="/counsellor" className={linkStyle} onClick={() => setMobileOpen(false)}><GraduationCap size={18} />{!collapsed && 'Counsellor'}</NavLink>
         <NavLink to="/coordinator" className={linkStyle} onClick={() => setMobileOpen(false)}><Building2 size={18} />{!collapsed && 'Center Coordinator'}</NavLink>
         <NavLink to="/pipeline" className={linkStyle} onClick={() => setMobileOpen(false)}><Layers3 size={18} />{!collapsed && 'Pipeline'}</NavLink>
+         <NavLink to="/leads" className={linkStyle} onClick={() => setMobileOpen(false)}><Activity size={18} />{!collapsed && 'All Leads'}</NavLink>
+
       </nav>
       {!collapsed && <div className="border-t border-slate-100 px-5 py-4 text-xs text-slate-400">Innovex CRM</div>}
     </aside>
