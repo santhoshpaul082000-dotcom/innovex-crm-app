@@ -5,9 +5,10 @@ import Modal from '../../../components/common/Modal.jsx'
 import { normalizePhoneNumber, validateLeadDraft } from '../../telecaller/utils/telecallerData.js'
 import { getAllowedLeadStatuses } from '../utils/leadManagement.js'
 import { canTransitionLeadStatus } from '../utils/leadWorkflows.js'
+import { displayLeadStatus } from '../../../utils/leadStatus.js'
 
 const SOURCES = ['Inbound', 'Outbound', 'Meta', 'Website', 'Referral']
-const STATUSES = ['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
+const STATUSES = ['New Lead', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
 
 /** Build a controlled edit draft from the permitted lead fields. @param {object|null} lead @returns {object|null} */
 function createDraft(lead) {
@@ -16,7 +17,7 @@ function createDraft(lead) {
     fullName: lead.fullName || '', phone: lead.phone || '', email: lead.email || '', priority: lead.priority || 'Medium',
     interestedProgram: lead.interestedProgram || '', location: lead.location || '', notes: lead.notes || '',
     followUpDate: lead.followUpDate || '', followUpTime: lead.followUpTime || '', leadSource: lead.leadSource,
-    assignedSalespersonId: lead.assignedSalespersonId, leadStatus: lead.leadStatus,
+    assignedSalespersonId: lead.assignedSalespersonId, leadStatus: displayLeadStatus(lead.leadStatus),
   }
 }
 
@@ -27,7 +28,8 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
   const [draft, setDraft] = useState(initializeDraft)
   const [errors, setErrors] = useState([])
   const allowedStatuses = getAllowedLeadStatuses(permissions.role)
-  const statusOptions = lead && allowedStatuses.includes(lead.leadStatus) ? allowedStatuses : lead ? [lead.leadStatus, ...allowedStatuses] : allowedStatuses
+  const currentStatus = lead ? displayLeadStatus(lead.leadStatus) : ''
+  const statusOptions = lead && allowedStatuses.includes(currentStatus) ? allowedStatuses : lead ? [currentStatus, ...allowedStatuses] : allowedStatuses
 
   /** Update a form field and clear stale validation errors. @param {string} key @param {string} value @returns {void} */
   function changeField(key, value) { setDraft({ ...draft, [key]: value }); setErrors([]) }
@@ -46,7 +48,7 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
   /** Confirm the selected assignee exists in the staff list. @param {object} user @returns {boolean} */
   function isSelectedAssignee(user) { return user.userId === draft.assignedSalespersonId && user.active && (['Telecaller', 'Counsellor'].includes(user.role) || user.userId === lead?.assignedSalespersonId) }
   /** Render one dropdown option. @param {string} value @returns {JSX.Element} */
-  function renderOption(value) { return <option key={value} value={value} disabled={value === lead?.leadStatus && !allowedStatuses.includes(value)}>{value}</option> }
+  function renderOption(value) { return <option key={value} value={value} disabled={value === currentStatus && !allowedStatuses.includes(value)}>{value}</option> }
   /** Keep active staff members in assignment options. @param {object} user @returns {boolean} */
   function isActiveUser(user) { return user.active && ['Telecaller', 'Counsellor'].includes(user.role) }
   /** Keep an unchanged current Coordinator assignment available while reassignment targets remain restricted. @param {object} user @returns {boolean} */

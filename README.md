@@ -39,3 +39,7 @@ The Counsellor route lists only Walked-in leads assigned to the selected active 
 ## Center Coordinator and appearance
 
 The Center Coordinator route lists Registration leads with searchable/filterable/sortable/paginated records, details, edits, and staff reassignment to active Telecallers or Counsellors. A separate confirmation closes eligible leads to `Closed` and records audit history; pending follow-ups are ended with the closed lead. Past pending follow-up dates/times highlight the entire row red across applicable lead and follow-up tables and clear after completion or rescheduling. Dark mode is the default and Settings provides a persisted Dark/Light toggle. Role checks are frontend workflow demonstrations; there is no authentication, backend, or database.
+
+## Dashboard and lead display updates
+
+The dashboard uses a unified framed layout with follow-up tables above call activity and the lead conversion funnel, arranged in responsive two-column sections on wide screens. Assigned staff remains editable and available in lead details, while assignment columns are omitted from lead tables. Legacy `New / Initial` fixture values are displayed and filtered as `New Lead` without rewriting the source JSON. The outbound CSV/XLSX import dialog uses a taller, internally scrollable responsive viewport so its controls remain accessible.

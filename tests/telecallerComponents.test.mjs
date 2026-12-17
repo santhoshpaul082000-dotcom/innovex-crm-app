@@ -70,6 +70,8 @@ test('outbound import dialog exposes file, mapping, and preview guidance', funct
   assert.match(markup, /Import outbound leads/)
   assert.match(markup, /accept="\.csv,\.xlsx"/)
   assert.match(markup, /Choose file/)
+  assert.match(markup, /max-h-\[94vh\]/)
+  assert.match(markup, /max-h-\[84vh\].*overflow-y-auto/)
 })
 
 /** Verify lead edit, delete, and transfer modals show the selected record and safe actions. */

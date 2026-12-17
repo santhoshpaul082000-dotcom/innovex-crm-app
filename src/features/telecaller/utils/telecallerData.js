@@ -1,6 +1,8 @@
+import { displayLeadStatus, isNewLeadStatus } from '../../../utils/leadStatus.js'
+
 const PHONE_PATTERN = /^[6-9]\d{9}$/
 const PRIORITIES = new Set(['High', 'Medium', 'Low'])
-const TRANSFERABLE_STATUSES = new Set(['New / Initial', 'Follow-up'])
+const TRANSFERABLE_STATUSES = new Set(['New Lead', 'Follow-up'])
 
 /** Convert a valid Indian mobile phone to a consistent +91 display value. @param {string} value @returns {string|null} */
 export function normalizePhoneNumber(value) {
@@ -54,7 +56,7 @@ export function filterTelecallerRows(rows, filters = {}) {
   for (const row of rows) {
     const searchable = `${row.lead.leadId} ${row.lead.fullName} ${row.lead.phone} ${row.lead.email || ''}`.toLowerCase()
     if (query && !searchable.includes(query)) continue
-    if (filters.status && row.status !== filters.status) continue
+    if (filters.status && displayLeadStatus(row.status) !== displayLeadStatus(filters.status)) continue
     if (filters.priority && row.lead.priority !== filters.priority) continue
     if (filters.source && row.lead.leadSource !== filters.source) continue
     if (filters.assignedUserId && row.user.userId !== filters.assignedUserId) continue
@@ -90,7 +92,7 @@ export function paginateRows(rows, requestedPage, pageSize = 8) {
 export function canTransferLead(lead, transferHistory) {
   /** Detect an earlier transfer for the selected lead. @param {object} item @returns {boolean} */
   function hasPriorTransfer(item) { return item.leadId === lead?.leadId }
-  return Boolean(lead && TRANSFERABLE_STATUSES.has(lead.leadStatus) && !(transferHistory || []).some(hasPriorTransfer))
+  return Boolean(lead && (isNewLeadStatus(lead.leadStatus) || TRANSFERABLE_STATUSES.has(lead.leadStatus)) && !(transferHistory || []).some(hasPriorTransfer))
 }
 
 /** Format a local Date as an ISO calendar date without converting through UTC. @param {Date} date @returns {string} */

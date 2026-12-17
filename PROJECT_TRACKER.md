@@ -104,3 +104,14 @@
 - [x] Run `npm test` (60 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
 - [x] Commit and push Phase 9 as one delivery.
 - Pending issue: The app demonstrates role checks with a fixed active Coordinator identity because authentication is outside scope. Phase 4's live browser viewport check remains pending; responsive markup and layout classes are covered by component checks.
+
+## Phase 10 - Dashboard and lead management updates
+
+- Status: Complete
+- [x] Remove assigned staff columns from lead, follow-up, and registration tables while retaining assignment controls/filters and showing the assigned salesperson in lead details.
+- [x] Display the initial lead status as `New Lead` throughout the UI with compatibility for legacy `New / Initial` fixture values and status transitions.
+- [x] Increase outbound import modal height with a responsive, vertically scrollable content area.
+- [x] Reframe the Dashboard as one surface with follow-up panels above call activity and conversion analytics, responsive two-column layouts, and shared date controls.
+- [x] Add focused status compatibility and modal viewport tests; preserve source JSON.
+- [x] Run `npm test` (61 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
+- Pending issue: A live browser viewport/console inspection is not available in the configured environment; responsive server-rendered markup checks cover the changed surfaces.

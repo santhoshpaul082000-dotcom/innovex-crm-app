@@ -45,18 +45,18 @@ function getSampleRows() {
   return getDashboardFollowups(followups, leads, users, '2026-12-17', { from: '2026-12-01', to: '2026-12-17' })
 }
 
-/** Verify follow-up tables render assigned names, priority labels, call links, and action controls. */
-test('follow-up tables render assigned salesperson and accessible row actions', function testFollowupTableMarkup() {
+/** Verify follow-up tables render priority labels, call links, and action controls without staff columns. */
+test('follow-up tables render accessible row actions without assigned salesperson columns', function testFollowupTableMarkup() {
   const groups = getSampleRows()
   const todayMarkup = render(createElement(FollowupTable, { title: "Today's Follow-ups", type: 'today', rows: groups.today, onView: ignoreAction, onEdit: ignoreAction }))
   const expiredMarkup = render(createElement(FollowupTable, { title: 'Expired Follow-ups', type: 'expired', rows: groups.expired, onView: ignoreAction, onEdit: ignoreAction }))
   assert.match(todayMarkup, /Today&#x27;s Follow-ups/)
-  assert.match(todayMarkup, /Assigned Salesperson/)
+  assert.doesNotMatch(todayMarkup, /Assigned Salesperson/)
   assert.match(todayMarkup, /aria-label="View /)
   assert.match(todayMarkup, /aria-label="Edit follow-up for /)
   assert.match(todayMarkup, /href="tel:\+91/)
   assert.match(todayMarkup, /overflow-x-auto/)
-  assert.match(todayMarkup, /Asha Menon|Rohan Kulkarni|Meera Iyer/)
+  assert.doesNotMatch(expiredMarkup, /Assigned Salesperson/)
   assert.match(expiredMarkup, /data-overdue="true"/)
   assert.match(expiredMarkup, /bg-rose-100\/80/)
   assert.match(expiredMarkup, /Follow-up Date/)

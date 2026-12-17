@@ -77,7 +77,7 @@ export function TelecallerDataProvider({ children }) {
         ...record,
         leadId,
         leadSource: 'Outbound',
-        leadStatus: 'New / Initial',
+        leadStatus: 'New Lead',
         priority: record.priority || 'Medium',
         assignedSalespersonId: CURRENT_TELECALLER_ID,
         createdDate,

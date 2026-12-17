@@ -85,16 +85,22 @@ export default function DashboardPage() {
     return history
   }
 
-  return <>
-    <DashboardHeader />
-    <DateRangeFilter value={range} onApply={handleApplyRange} onReset={handleResetRange} />
-    {isLoading ? <DashboardSkeleton /> : model.error ? <Card className="p-8"><div role="alert" className="text-center"><h2 className="font-semibold text-slate-900">Dashboard unavailable</h2><p className="mt-2 text-sm text-slate-600">{model.error}</p></div></Card> : <>
-      <FollowupTable title="Today's Follow-ups" type="today" rows={model.today} onView={handleViewLead} onEdit={handleEditFollowup} />
-      <FollowupTable title="Expired Follow-ups" type="expired" rows={model.expired} onView={handleViewLead} onEdit={handleEditFollowup} />
-      <CallActivityChart activity={model.callActivity} />
-      <LeadConversionFunnel stages={model.funnel} />
-    </>}
+  return <div className="rounded-2xl border border-slate-200 p-3 shadow-sm dark:border-slate-700 sm:p-5">
+    <div className="grid gap-4 2xl:grid-cols-[minmax(15rem,0.8fr)_minmax(0,2fr)] 2xl:items-center">
+      <DashboardHeader className="mb-0" />
+      <DateRangeFilter className="mb-0" value={range} onApply={handleApplyRange} onReset={handleResetRange} />
+    </div>
+    {isLoading ? <div className="mt-5"><DashboardSkeleton /></div> : model.error ? <div className="mt-5"><Card className="p-8"><div role="alert" className="text-center"><h2 className="font-semibold text-slate-900">Dashboard unavailable</h2><p className="mt-2 text-sm text-slate-600">{model.error}</p></div></Card></div> : <div className="mt-5 space-y-5">
+      <div className="grid gap-4 2xl:grid-cols-2">
+        <FollowupTable className="mb-0" title="Today's Follow-ups" type="today" rows={model.today} onView={handleViewLead} onEdit={handleEditFollowup} />
+        <FollowupTable className="mb-0" title="Expired Follow-ups" type="expired" rows={model.expired} onView={handleViewLead} onEdit={handleEditFollowup} />
+      </div>
+      <div className="grid gap-4 2xl:grid-cols-2">
+        <CallActivityChart className="mb-0" activity={model.callActivity} />
+        <LeadConversionFunnel className="mb-0" stages={model.funnel} />
+      </div>
+    </div>}
     <LeadDetailsModal lead={selectedRow?.lead || null} user={selectedRow?.user || null} followups={selectedRow ? selectedLeadFollowups(selectedRow) : []} onClose={closeLeadDetails} />
     <EditFollowupModal key={editingRow?.followUpId || 'closed'} row={editingRow} users={users} onClose={closeFollowupEditor} onSave={handleSaveFollowup} />
-  </>
+  </div>
 }

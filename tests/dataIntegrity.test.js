@@ -37,7 +37,7 @@ test('all required JSON datasets parse and have unique collection IDs', () => {
 test('users and leads have complete fields and valid fictional contact details', () => {
   const roles = new Set(['Telecaller', 'Counsellor', 'Center Coordinator'])
   const sources = new Set(['Inbound', 'Outbound', 'Meta', 'Website', 'Referral'])
-  const statuses = new Set(['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed'])
+  const statuses = new Set(['New / Initial', 'New Lead', 'Follow-up', 'Walked-in', 'Registration', 'Closed'])
   const priorities = new Set(['High', 'Medium', 'Low'])
   for (const user of users) {
     for (const field of ['fullName','email','phone','role','avatar']) assert.ok(user[field], `User ${user.userId} missing ${field}`)

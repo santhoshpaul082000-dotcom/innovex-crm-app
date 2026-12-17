@@ -42,7 +42,8 @@ test('Counsellor dashboard renders workflow navigation and empty state', functio
   assert.match(markup, /Filter by priority/)
   const lead = { ...leads[0], leadStatus: 'Walked-in', assignedSalespersonId: users.find(isCounsellor).userId, walkedInDate: '2026-12-17' }
   const rowMarkup = render(createElement(LeadTable, { mode: 'counsellor', rows: [{ lead, user: users.find(isCounsellor), status: lead.leadStatus, followup: null }], users, transferHistory: [], permissions: { canEdit: true, canDelete: false, hideDelete: true, canTransfer: true, canComment: true }, onView: noAction, onEdit: noAction, onComment: noAction, onTransfer: noAction }))
-  for (const label of ['Lead ID', 'Interested Course', 'Assigned Counsellor', 'Walked-in Date', 'Transfer']) assert.ok(rowMarkup.includes(label), `Expected Counsellor table to include ${label}`)
+  for (const label of ['Lead ID', 'Interested Course', 'Walked-in Date', 'Transfer']) assert.ok(rowMarkup.includes(label), `Expected Counsellor table to include ${label}`)
+  assert.doesNotMatch(rowMarkup, /Assigned Counsellor/)
 })
 
 /** Verify the counselling editor exposes allowed fields and excludes lead status/assignment controls. */

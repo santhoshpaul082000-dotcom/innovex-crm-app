@@ -1,4 +1,5 @@
 import { buildLeadRows, formatTelecallerDate } from '../../telecaller/utils/telecallerData.js'
+import { displayLeadStatus } from '../../../utils/leadStatus.js'
 
 const ROLE_PERMISSIONS = {
   Telecaller: { editAllFields: false, editSource: false, editAssignment: false, editStatus: false, deleteLead: false, addComment: true, transferLead: true },
@@ -13,9 +14,9 @@ export function getLeadPermissions(role) {
 
 /** Return status values the active role may assign to a lead. @param {string} role @returns {Array<string>} */
 export function getAllowedLeadStatuses(role) {
-  if (role === 'Center Coordinator') return ['New / Initial', 'Follow-up']
+  if (role === 'Center Coordinator') return ['New Lead', 'Follow-up']
   if (role === 'Counsellor') return []
-  if (role === 'Telecaller') return ['New / Initial', 'Follow-up']
+  if (role === 'Telecaller') return ['New Lead', 'Follow-up']
   return []
 }
 
@@ -32,7 +33,7 @@ export function filterAllLeadRows(rows, filters = {}) {
     const lead = row.lead
     const searchable = `${lead.leadId} ${lead.fullName} ${lead.phone} ${lead.email || ''}`.toLowerCase()
     if (query && !searchable.includes(query)) continue
-    if (filters.status && lead.leadStatus !== filters.status) continue
+    if (filters.status && displayLeadStatus(lead.leadStatus) !== displayLeadStatus(filters.status)) continue
     if (filters.source && lead.leadSource !== filters.source) continue
     if (filters.priority && lead.priority !== filters.priority) continue
     if (filters.assignedUserId && lead.assignedSalespersonId !== filters.assignedUserId) continue
@@ -50,7 +51,7 @@ export function buildLeadTimeline({ lead, users, comments = [], followups = [], 
     for (const record of historyRecords) {
       if (record.leadId !== lead.leadId) continue
       const performer = usersById.get(record.performedByUserId)
-      const valueChange = record.previousValue || record.newValue ? ` ${record.previousValue || '—'} → ${record.newValue || '—'}.` : ''
+      const valueChange = record.previousValue || record.newValue ? ` ${displayLeadStatus(record.previousValue || '—')} → ${displayLeadStatus(record.newValue || '—')}.` : ''
       historyEntries.push({ eventId: record.historyId, historyId: record.historyId, type: record.actionType, title: formatHistoryTitle(record.actionType), details: `${record.details || ''}${valueChange}`.trim(), userName: performer?.fullName || 'Innovex staff', userRole: performer?.role || 'Staff', performedByUserId: record.performedByUserId, previousValue: record.previousValue, newValue: record.newValue, eventDate: record.date, eventTime: record.time })
     }
     return sortTimeline(historyEntries)

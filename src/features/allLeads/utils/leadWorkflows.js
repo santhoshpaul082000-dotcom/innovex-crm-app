@@ -1,6 +1,7 @@
 import { formatTelecallerDate } from '../../telecaller/utils/telecallerData.js'
+import { displayLeadStatus, isNewLeadStatus } from '../../../utils/leadStatus.js'
 
-const LEAD_STATUSES = new Set(['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed'])
+const LEAD_STATUSES = new Set(['New Lead', 'Follow-up', 'Walked-in', 'Registration', 'Closed'])
 
 /** Return local 24-hour time for an audit timestamp. @param {Date} date @returns {string} */
 function formatLocalTime(date) { return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}` }
@@ -15,7 +16,8 @@ function nextHistoryId(history) {
 /** Create one normalized audit record with actor, values, and local timestamp. @param {object} options @returns {object} */
 export function createHistoryEntry({ history, leadId, actionType, previousValue = '', newValue = '', performedByUserId, details = '', now = new Date() }) {
   if (!performedByUserId) throw new Error('A staff user must be recorded for each history entry.')
-  return { historyId: nextHistoryId(history), leadId, actionType, previousValue: String(previousValue), newValue: String(newValue), performedByUserId, date: formatTelecallerDate(now), time: formatLocalTime(now), details }
+  const normalizeStatusHistoryValue = actionType === 'lead-created' || actionType === 'status-change' || actionType === 'transfer'
+  return { historyId: nextHistoryId(history), leadId, actionType, previousValue: normalizeStatusHistoryValue ? displayLeadStatus(String(previousValue)) : String(previousValue), newValue: normalizeStatusHistoryValue ? displayLeadStatus(String(newValue)) : String(newValue), performedByUserId, date: formatTelecallerDate(now), time: formatLocalTime(now), details }
 }
 
 /** Build initial creation, assignment, follow-up, and comment audit entries from cloned mock collections. @param {object} collections @returns {Array<object>} */
@@ -23,7 +25,7 @@ export function buildInitialLeadHistory({ leads, assignments, followups, comment
   const history = []
   /** Append a source-derived history event with a stable sequential ID. @param {object} entry @returns {void} */
   function append(entry) { history.push({ historyId: `H-${String(history.length + 1).padStart(5, '0')}`, ...entry }) }
-  for (const lead of leads) append({ leadId: lead.leadId, actionType: 'lead-created', previousValue: '', newValue: lead.leadStatus, performedByUserId: lead.assignedSalespersonId, date: lead.createdDate, time: '09:00', details: 'Lead created in the Innovex mock dataset.' })
+  for (const lead of leads) append({ leadId: lead.leadId, actionType: 'lead-created', previousValue: '', newValue: displayLeadStatus(lead.leadStatus), performedByUserId: lead.assignedSalespersonId, date: lead.createdDate, time: '09:00', details: 'Lead created in the Innovex mock dataset.' })
   for (const item of assignments) append({ leadId: item.leadId, actionType: 'assignment', previousValue: item.assignedFromUserId, newValue: item.assignedToUserId, performedByUserId: item.assignedByUserId, date: item.assignmentDate, time: item.assignmentTime || '09:00', details: item.reason })
   for (const item of followups) append({ leadId: item.leadId, actionType: 'follow-up-scheduled', previousValue: '', newValue: `${item.followUpDate}${item.followUpTime ? ` ${item.followUpTime}` : ''}`, performedByUserId: item.assignedUserId, date: item.followUpDate, time: item.followUpTime || '09:00', details: item.notes || 'Follow-up scheduled.' })
   for (const item of comments) append({ leadId: item.leadId, actionType: 'comment-added', previousValue: '', newValue: item.commentText, performedByUserId: item.userId, date: item.createdDate, time: item.createdTime, details: 'Comment added to lead.' })
@@ -36,7 +38,7 @@ export function getLeadTransferPlan({ lead, actor, users, transfers = [] }) {
   if (!lead || !actor?.active || !owner || !owner.active || owner.userId !== actor.userId) return null
   let destinationRole
   let nextStatus
-  if (actor.role === 'Telecaller' && ['New / Initial', 'Follow-up'].includes(lead.leadStatus)) {
+  if (actor.role === 'Telecaller' && (isNewLeadStatus(lead.leadStatus) || lead.leadStatus === 'Follow-up')) {
     destinationRole = 'Counsellor'
     nextStatus = 'Walked-in'
   } else if (actor.role === 'Counsellor' && lead.leadStatus === 'Walked-in') {
@@ -111,11 +113,13 @@ export function canCommentOnLead({ actor, lead }) {
 
 /** Check whether the role may change a status while keeping registration closure reserved for a later phase. @param {object} options @returns {boolean} */
 export function canTransitionLeadStatus({ role, previousStatus, nextStatus }) {
-  if (!LEAD_STATUSES.has(nextStatus)) return false
-  if (previousStatus === nextStatus) return true
+  const normalizedPrevious = displayLeadStatus(previousStatus)
+  const normalizedNext = displayLeadStatus(nextStatus)
+  if (!LEAD_STATUSES.has(normalizedNext)) return false
+  if (normalizedPrevious === normalizedNext) return true
   if (['Walked-in', 'Registration', 'Closed'].includes(nextStatus)) return false
-  if (role === 'Center Coordinator') return ['New / Initial', 'Follow-up'].includes(nextStatus)
-  if (role === 'Telecaller') return previousStatus === 'New / Initial' && nextStatus === 'Follow-up'
+  if (role === 'Center Coordinator') return ['New Lead', 'Follow-up'].includes(normalizedNext)
+  if (role === 'Telecaller') return normalizedPrevious === 'New Lead' && normalizedNext === 'Follow-up'
   return false
 }
 

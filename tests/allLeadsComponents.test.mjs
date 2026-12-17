@@ -35,7 +35,8 @@ function render(element) { return renderToStaticMarkup(element) }
 /** Verify the All Leads route shows the complete columns, filters, action slots, and responsive table shell. */
 test('All Leads page renders complete lead table and filters', function testAllLeadsPage() {
   const markup = render(createElement(MemoryRouter, null, createElement(AllLeadsDataProvider, null, createElement(AllLeadsPage))))
-  for (const label of ['All Leads', 'Lead ID', 'Name', 'Phone', 'Email', 'Source', 'Status', 'Priority', 'Assigned Salesperson', 'Created Date', 'Follow-up Date', 'Actions', 'Transfer']) assert.ok(markup.includes(label), `Expected All Leads markup to include ${label}`)
+  for (const label of ['All Leads', 'Lead ID', 'Name', 'Phone', 'Email', 'Source', 'Status', 'Priority', 'Created Date', 'Follow-up Date', 'Actions', 'Transfer']) assert.ok(markup.includes(label), `Expected All Leads markup to include ${label}`)
+  assert.doesNotMatch(markup, /<th[^>]*>Assigned Salesperson<\/th>/)
   assert.match(markup, /Filter by status/)
   assert.match(markup, /Filter by source/)
   assert.match(markup, /Filter by priority/)

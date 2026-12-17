@@ -3,6 +3,7 @@ import Button from '../../../components/common/Button.jsx'
 import Input from '../../../components/common/Input.jsx'
 import Modal from '../../../components/common/Modal.jsx'
 import { normalizePhoneNumber, validateLeadDraft } from '../utils/telecallerData.js'
+import { displayLeadStatus } from '../../../utils/leadStatus.js'
 
 /** Build a controlled form draft from a lead's editable CRM fields. @param {object|null} lead @returns {object|null} */
 function createLeadDraft(lead) {
@@ -58,7 +59,7 @@ export default function LeadEditModal({ lead, leads, onClose, onSave }) {
   function renderPriority(priority) { return <option key={priority} value={priority}>{priority}</option> }
 
   return <Modal open onClose={onClose} title="Edit lead">
-    <p className="-mt-2 mb-5 font-mono text-xs text-slate-500">{lead.leadId} <span className="font-sans text-slate-400">· Status: {lead.leadStatus}</span></p>
+    <p className="-mt-2 mb-5 font-mono text-xs text-slate-500">{lead.leadId} <span className="font-sans text-slate-400">· Status: {displayLeadStatus(lead.leadStatus)}</span></p>
     <form noValidate onSubmit={handleSubmit} className="max-h-[70vh] space-y-4 overflow-y-auto pr-1">
       <label className="block text-sm font-medium text-slate-700">Lead name<Input required value={draft.fullName} onChange={handleNameChange} className="mt-1.5" /></label>
       <label className="block text-sm font-medium text-slate-700">Phone number<Input required type="tel" value={draft.phone} onChange={handlePhoneChange} className="mt-1.5" /></label>

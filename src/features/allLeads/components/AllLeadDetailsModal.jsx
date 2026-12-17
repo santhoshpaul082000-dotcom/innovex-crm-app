@@ -2,16 +2,17 @@ import { useState } from 'react'
 import { Phone, Pencil, X } from 'lucide-react'
 import Button from '../../../components/common/Button.jsx'
 import Modal from '../../../components/common/Modal.jsx'
+import { displayLeadStatus } from '../../../utils/leadStatus.js'
 
-const PIPELINE = ['New / Initial', 'Walked-in', 'Registration', 'Closed']
+const PIPELINE = ['New Lead', 'Walked-in', 'Registration', 'Closed']
 
 /** Show detailed lead context, pipeline progress, comments, audit activity, and quick actions. @param {{lead: object|null, user: object|null, comments: Array, timeline: Array, permissions: object, onClose: Function, onEdit: Function, onAddComment: Function}} props @returns {JSX.Element|null} */
 export default function AllLeadDetailsModal({ lead, user, comments, timeline, permissions, onClose, onEdit, onAddComment, counselling = false }) {
   const [commentText, setCommentText] = useState('')
   const [commentError, setCommentError] = useState('')
   const [commentNotice, setCommentNotice] = useState('')
-  const stageIndex = lead ? PIPELINE.indexOf(lead.leadStatus) : -1
-  const currentStage = lead?.leadStatus === 'Follow-up' ? 0 : stageIndex
+  const stageIndex = lead ? PIPELINE.indexOf(displayLeadStatus(lead.leadStatus)) : -1
+  const currentStage = displayLeadStatus(lead?.leadStatus) === 'Follow-up' ? 0 : stageIndex
   /** Submit a comment through the page's validated state operation. @param {SubmitEvent} event @returns {void} */
   function handleCommentSubmit(event) {
     event.preventDefault()
@@ -40,7 +41,7 @@ export default function AllLeadDetailsModal({ lead, user, comments, timeline, pe
 
   return <Modal open onClose={onClose} title="Lead details">
     <div className="-mt-2 mb-5 flex items-start justify-between"><div><p className="font-mono text-xs text-slate-500">{lead.leadId}</p><h3 className="mt-1 text-xl font-semibold text-slate-900">{lead.fullName}</h3></div><button type="button" onClick={onClose} aria-label="Close lead details" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
-    <dl className="grid grid-cols-1 gap-4 border-y border-slate-100 py-5 sm:grid-cols-2">{[["Phone", lead.phone], ["Email", lead.email], ["Source", lead.leadSource], ["Status", lead.leadStatus], ["Priority", lead.priority], ["Assigned salesperson", user?.fullName], ["Created", lead.createdDate], ["Follow-up", `${lead.followUpDate || 'Not scheduled'}${lead.followUpTime ? ` · ${lead.followUpTime}` : ''}`], ["Program", lead.interestedProgram], ["Location", lead.location]].map(renderDetail)}</dl>
+    <dl className="grid grid-cols-1 gap-4 border-y border-slate-100 py-5 sm:grid-cols-2">{[["Phone", lead.phone], ["Email", lead.email], ["Source", lead.leadSource], ["Status", displayLeadStatus(lead.leadStatus)], ["Priority", lead.priority], ["Assigned salesperson", user?.fullName], ["Created", lead.createdDate], ["Follow-up", `${lead.followUpDate || 'Not scheduled'}${lead.followUpTime ? ` · ${lead.followUpTime}` : ''}`], ["Program", lead.interestedProgram], ["Location", lead.location]].map(renderDetail)}</dl>
     <section className="mt-5"><h4 className="text-sm font-semibold text-slate-700">Pipeline progress</h4><ol className="mt-3 flex flex-wrap gap-y-3">{PIPELINE.map(renderPipelineStage)}</ol></section>
     <p className="mt-4 text-sm leading-6 text-slate-600">{lead.notes || 'No additional notes.'}</p>
     {counselling && <section className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4"><h4 className="text-sm font-semibold text-indigo-900">Counselling record</h4><dl className="mt-3 grid gap-3 sm:grid-cols-2"><div><dt className="text-xs font-medium text-indigo-700">Outcome</dt><dd className="mt-1 text-sm text-slate-700">{lead.counsellingOutcome || 'In progress'}</dd></div><div><dt className="text-xs font-medium text-indigo-700">Counselling remarks</dt><dd className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{lead.counsellingRemarks || 'No counselling remarks recorded.'}</dd></div><div className="sm:col-span-2"><dt className="text-xs font-medium text-indigo-700">Student requirements</dt><dd className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{lead.studentRequirements || 'No student requirements recorded.'}</dd></div></dl></section>}

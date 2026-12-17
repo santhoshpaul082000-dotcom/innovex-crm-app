@@ -5,7 +5,7 @@ import Input from '../../../components/common/Input.jsx'
 import { getDefaultDateRange, isValidDateRange } from '../utils/dashboardData.js'
 
 /** Collect and validate inclusive dashboard date filters before applying them. @param {{value: {from: string, to: string}, onApply: Function, onReset: Function}} props @returns {JSX.Element} */
-export default function DateRangeFilter({ value, onApply, onReset }) {
+export default function DateRangeFilter({ value, onApply, onReset, className = 'mb-6' }) {
   const [draft, setDraft] = useState(value)
   const [error, setError] = useState('')
 
@@ -35,8 +35,8 @@ export default function DateRangeFilter({ value, onApply, onReset }) {
     onReset(nextRange)
   }
 
-  return <section aria-label="Dashboard date range" className="mb-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex sm:items-end sm:gap-4 sm:p-5">
-    <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 sm:mb-0 sm:mr-auto"><CalendarDays size={17} className="text-indigo-600" />Filter dashboard dates</div>
+  return <section aria-label="Dashboard date range" className={`${className} rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex sm:flex-wrap sm:items-end sm:gap-4 sm:p-5`}>
+    <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 sm:mb-0 sm:mr-auto"><CalendarDays size={17} className="text-indigo-600" />Filter dashboard data</div>
     <label className="mb-3 block text-xs font-medium text-slate-600 sm:mb-0">From date<Input type="date" aria-label="From date" value={draft.from} onChange={handleFromChange} className="mt-1.5 h-10 sm:w-40" /></label>
     <label className="mb-4 block text-xs font-medium text-slate-600 sm:mb-0">To date<Input type="date" aria-label="To date" value={draft.to} onChange={handleToChange} className="mt-1.5 h-10 sm:w-40" /></label>
     <div className="flex gap-2"><Button variant="primary" onClick={handleApply}>Apply filter</Button><Button onClick={handleReset}><RotateCcw size={15} />Reset</Button></div>

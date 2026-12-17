@@ -10,7 +10,7 @@ import { hasOverduePendingFollowup } from '../../../utils/followupUtils.js'
 
 const COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
-  { key: 'leadSource', label: 'Source' }, { key: 'priority', label: 'Priority' }, { key: 'assigned', label: 'Assigned Staff' },
+  { key: 'leadSource', label: 'Source' }, { key: 'priority', label: 'Priority' },
   { key: 'followUpDate', label: 'Follow-up Deadline' }, { key: 'createdDate', label: 'Registration Date' }, { key: 'actions', label: 'Actions' },
 ]
 const SOURCES = ['Inbound', 'Outbound', 'Meta', 'Website', 'Referral']
@@ -55,7 +55,6 @@ export default function RegistrationTable({ rows, followups, now = new Date(), o
       else if (column.key === 'phone') content = <a href={`tel:${lead.phone.replace(/[^+\d]/g, '')}`} className="text-sm text-slate-600">{lead.phone}</a>
       else if (column.key === 'leadSource') content = <span className="text-sm text-slate-600">{lead.leadSource}</span>
       else if (column.key === 'priority') content = <PriorityBadge priority={lead.priority} />
-      else if (column.key === 'assigned') content = <span className="text-sm text-slate-600">{row.user.fullName} <span className="text-xs text-slate-400">({row.user.role})</span></span>
       else if (column.key === 'followUpDate') content = <span className={`text-sm ${overdue ? 'font-semibold text-rose-800 dark:text-rose-200' : 'text-slate-600'}`}>{lead.followUpDate || '—'}</span>
       else if (column.key === 'createdDate') content = <span className="text-sm text-slate-600">{lead.createdDate}</span>
       else content = <div className="flex items-center gap-1"><button type="button" onClick={viewLead} aria-label={`View ${lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><Eye size={16} /></button><button type="button" onClick={editLead} aria-label={`Edit ${lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><Pencil size={16} /></button><button type="button" onClick={closeLead} aria-label={`Close ${lead.fullName}`} className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:text-rose-200 dark:hover:bg-rose-900/50"><LockKeyhole size={14} />Close</button></div>

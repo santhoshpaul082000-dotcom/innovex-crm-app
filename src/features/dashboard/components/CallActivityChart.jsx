@@ -13,7 +13,7 @@ function formatDayLabel(value) {
 }
 
 /** Render a responsive grouped bar chart for the selected daily call activity. @param {{activity: Array}} props @returns {JSX.Element} */
-export default function CallActivityChart({ activity }) {
+export default function CallActivityChart({ activity, className = 'mb-6' }) {
   let maxValue = 1
   const seriesTotals = { inboundCalls: 0, outboundCalls: 0, followUpCalls: 0 }
   for (const day of activity) {
@@ -56,7 +56,7 @@ export default function CallActivityChart({ activity }) {
     return <span key={series.key} className="flex items-center gap-2 text-xs text-slate-600"><span aria-hidden="true" className="size-2.5 rounded-sm" style={{ backgroundColor: series.color }} />{series.label}<strong className="font-semibold text-slate-800">{seriesTotals[series.key]}</strong></span>
   }
 
-  return <section className="mb-6" aria-labelledby="call-activity-title">
+  return <section className={className} aria-labelledby="call-activity-title">
     <div className="mb-3"><h2 id="call-activity-title" className="text-lg font-semibold text-slate-900">Call Activity by Type</h2><p className="mt-0.5 text-sm text-slate-500">Daily calls across the selected date range</p></div>
     <Card className="p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap gap-x-5 gap-y-2">{SERIES.map(renderLegendItem)}</div>

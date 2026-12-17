@@ -7,45 +7,48 @@ import Input from '../../../components/common/Input.jsx'
 import PriorityBadge from '../../dashboard/components/PriorityBadge.jsx'
 import { canTransferLead, filterTelecallerRows, paginateRows, sortTelecallerRows } from '../utils/telecallerData.js'
 import { hasOverduePendingFollowup } from '../../../utils/followupUtils.js'
+import { displayLeadStatus } from '../../../utils/leadStatus.js'
 
 const PRIORITY_OPTIONS = ['High', 'Medium', 'Low']
 const SOURCE_OPTIONS = ['Inbound', 'Outbound', 'Meta', 'Website', 'Referral']
-const LEAD_STATUS_OPTIONS = ['New / Initial', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
+const LEAD_STATUS_OPTIONS = ['New Lead', 'Follow-up', 'Walked-in', 'Registration', 'Closed']
 const FOLLOWUP_STATUS_OPTIONS = ['Pending', 'Completed', 'Expired']
 const INBOUND_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'leadSource', label: 'Source' }, { key: 'status', label: 'Status' }, { key: 'priority', label: 'Priority' },
-  { key: 'assignedSalesperson', label: 'Assigned Salesperson' }, { key: 'createdDate', label: 'Created Date' },
+  { key: 'createdDate', label: 'Created Date' },
   { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
 const OUTBOUND_COLUMNS = INBOUND_COLUMNS
 const ALL_LEAD_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'email', label: 'Email' }, { key: 'leadSource', label: 'Source' }, { key: 'status', label: 'Status' },
-  { key: 'priority', label: 'Priority' }, { key: 'assignedSalesperson', label: 'Assigned Salesperson' },
+  { key: 'priority', label: 'Priority' },
   { key: 'createdDate', label: 'Created Date' }, { key: 'followUpDate', label: 'Follow-up Date' },
   { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
 const COUNSELLOR_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'interestedProgram', label: 'Interested Course' }, { key: 'priority', label: 'Priority' },
-  { key: 'assignedSalesperson', label: 'Assigned Counsellor' }, { key: 'walkedInDate', label: 'Walked-in Date' },
+  { key: 'walkedInDate', label: 'Walked-in Date' },
   { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
 const FOLLOWUP_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'followUpDate', label: 'Follow-up Date' }, { key: 'followUpTime', label: 'Follow-up Time' },
-  { key: 'priority', label: 'Priority' }, { key: 'assignedSalesperson', label: 'Assigned Salesperson' },
+  { key: 'priority', label: 'Priority' },
   { key: 'status', label: 'Status' }, { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
 
 /** Render the workflow state with a readable color and text label. @param {{status: string}} props @returns {JSX.Element} */
 function StatusBadge({ status }) {
   const styles = {
+    'New Lead': 'bg-blue-50 text-blue-700',
     Pending: 'bg-amber-50 text-amber-700', Completed: 'bg-emerald-50 text-emerald-700', Expired: 'bg-rose-50 text-rose-700',
     'Walked-in': 'bg-violet-50 text-violet-700', Registration: 'bg-indigo-50 text-indigo-700', Closed: 'bg-slate-100 text-slate-600',
   }
-  return <Badge className={styles[status] || 'bg-blue-50 text-blue-700'}>{status}</Badge>
+  const displayStatus = displayLeadStatus(status)
+  return <Badge className={styles[displayStatus] || 'bg-blue-50 text-blue-700'}>{displayStatus}</Badge>
 }
 
 /** Render view/edit/delete lead actions with accessible row-specific labels. @param {{row: object, onView: Function, onEdit: Function, onDelete: Function}} props @returns {JSX.Element} */
@@ -135,9 +138,8 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
     else if (key === 'interestedProgram') content = <span className="text-sm text-slate-600">{row.lead.interestedProgram || '—'}</span>
     else if (key === 'walkedInDate') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.lead.walkedInDate || '—'}</span>
     else if (key === 'leadSource') content = <span className="text-sm text-slate-600">{row.lead.leadSource}</span>
-    else if (key === 'status') content = <StatusBadge status={row.status} />
+    else if (key === 'status') content = <StatusBadge status={displayLeadStatus(row.status)} />
     else if (key === 'priority') content = <PriorityBadge priority={row.lead.priority} />
-    else if (key === 'assignedSalesperson') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.user.fullName}</span>
     else if (key === 'createdDate') content = <span className="whitespace-nowrap text-sm text-slate-500">{row.lead.createdDate}</span>
     else if (key === 'followUpDate' || key === 'followUpTime') content = <span className="whitespace-nowrap text-sm text-slate-600">{(row.followup ? row.followup[key] : row.lead[key]) || '—'}</span>
     else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} onComment={onComment} permissions={permissions} />

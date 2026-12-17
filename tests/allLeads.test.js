@@ -24,7 +24,7 @@ test('All Leads role permissions limit edit, delete, comments, and transfer acti
   assert.equal(coordinatorPermissions.editAllFields, true)
   assert.equal(coordinatorPermissions.deleteLead, true)
   assert.deepEqual(getAllowedLeadStatuses('Counsellor'), [])
-  assert.deepEqual(getAllowedLeadStatuses('Telecaller'), ['New / Initial', 'Follow-up'])
+  assert.deepEqual(getAllowedLeadStatuses('Telecaller'), ['New Lead', 'Follow-up'])
   assert.equal(canTransitionLeadStatus({ role: 'Center Coordinator', previousStatus: 'Registration', nextStatus: 'Closed' }), false)
   assert.equal(canTransitionLeadStatus({ role: 'Center Coordinator', previousStatus: 'Walked-in', nextStatus: 'Registration' }), false)
 })
@@ -159,6 +159,7 @@ test('Phase 7 comment authorization is role-aware and lead-specific', function t
 test('Phase 7 audit history has complete fields and chronological timeline metadata', function testNormalizedHistory() {
   const initial = buildInitialLeadHistory({ leads, assignments, followups, comments })
   const statusEntry = createHistoryEntry({ history: initial, leadId: targetLead.leadId, actionType: 'status-change', previousValue: 'New / Initial', newValue: 'Follow-up', performedByUserId: actor.userId, now: new Date(2026, 11, 17, 12, 45) })
+  assert.equal(statusEntry.previousValue, 'New Lead')
   for (const field of ['historyId', 'leadId', 'actionType', 'previousValue', 'newValue', 'performedByUserId', 'date', 'time', 'details']) assert.ok(Object.hasOwn(statusEntry, field))
   assert.equal(new Set(initial.map(getHistoryId)).size, initial.length)
   const timeline = buildLeadTimeline({ lead: targetLead, users, historyRecords: [...initial, statusEntry] })

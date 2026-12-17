@@ -40,7 +40,8 @@ function isActive(user) { return user.active }
 test('Coordinator route renders Registration management and active seed records', function testCoordinatorPage() {
   const element = createElement(MemoryRouter, null, createElement(AllLeadsDataProvider, null, createElement(CoordinatorPage)))
   const markup = render(element)
-  for (const label of ['Center Coordinator', 'Registration Date', 'Assigned Staff', 'Follow-up Deadline', 'Close']) assert.ok(markup.includes(label), `Expected Coordinator page markup to contain ${label}`)
+  for (const label of ['Center Coordinator', 'Registration Date', 'Follow-up Deadline', 'Close']) assert.ok(markup.includes(label), `Expected Coordinator page markup to contain ${label}`)
+  assert.doesNotMatch(markup, /<th[^>]*>Assigned Staff<\/th>/)
   assert.match(markup, /Showing 1-/)
   assert.ok(markup.includes(leads.find(hasRegistration).leadId))
   /** Find any Registration fixture to verify visible record output. @param {object} lead @returns {boolean} */

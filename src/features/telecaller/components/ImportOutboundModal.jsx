@@ -89,8 +89,8 @@ export default function ImportOutboundModal({ open, existingLeads, onClose, onIm
   function isDuplicateError(errorText) { return errorText.includes('Duplicate phone') }
   if (!open) return null
 
-  return <Modal open onClose={handleClose} title="Import outbound leads">
-    <div className="max-h-[75vh] space-y-5 overflow-y-auto pr-1">
+  return <Modal open onClose={handleClose} title="Import outbound leads" contentClassName="max-h-[94vh] max-w-3xl overflow-hidden">
+    <div className="max-h-[84vh] space-y-5 overflow-y-auto pr-1">
       <p className="-mt-2 text-sm text-slate-500">Select a CSV or Excel file, map its columns, and review the rows before adding them to this session.</p>
       <label className="block text-sm font-medium text-slate-700">Choose file<input type="file" accept=".csv,.xlsx" aria-label="Choose CSV or XLSX file" onChange={handleFileChange} className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white p-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-indigo-700" /></label>
       {isParsing && <p role="status" className="text-sm text-slate-500">Reading file locally…</p>}
