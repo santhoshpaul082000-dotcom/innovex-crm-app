@@ -56,7 +56,7 @@
 
 ## Phase 6 - All Lead Management
 
-- Status: In progress
+- Status: Complete
 - [x] Replace the All Leads placeholder with the full responsive table, global search, status/source/priority/assignee filters, sorting, pagination, and a distinct transfer column.
 - [x] Add lead details with pipeline progression, comments by staff name/role and timestamp, recent activity, follow-up history, and quick actions.
 - [x] Add role-gated editing for lead fields, source, assignment, follow-up schedule, and status; validate user/contact/date values and status permissions.
@@ -64,5 +64,5 @@
 - [x] Add confirmed deletion and remove all related records from frontend session state to preserve references.
 - [x] Add JSDoc, error logging, role/data utility tests, and rendered page/modal coverage.
 - [x] Run `npm run test` (36 tests passed), `npm run lint`, and `npm run build` successfully.
-- [ ] Commit and push Phase 6.
+- [x] Commit `554b868` and push Phase 6 to `origin/main`.
 - Pending issue: Authentication is out of scope; All Leads demonstrates permissions using the Center Coordinator mock identity. Phase 4's prior live browser viewport check remains pending.
