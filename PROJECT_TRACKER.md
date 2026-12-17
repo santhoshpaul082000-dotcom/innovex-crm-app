@@ -69,7 +69,7 @@
 
 ## Phase 7 - Lead assignment, transfer, comments, and history
 
-- Status: In progress
+- Status: Complete
 - [x] Add Coordinator-only assignment/reassignment to active Telecallers or Counsellors and keep unfinished follow-up ownership aligned.
 - [x] Add sequential role-based transfer: assigned Telecaller to active Counsellor (`Walked-in`), then assigned Counsellor to active Center Coordinator (`Registration`); prevent stale, invalid, or duplicate handoffs.
 - [x] Add role-aware comments for staff assigned to a lead and Center Coordinators, with author name/role/date/time and empty states.
@@ -77,5 +77,5 @@
 - [x] Keep all updates session-only and remove related records on deletion; retain the Registration-to-Closed workflow for Phase 9.
 - [x] Add role/assignment/transfer/comment/history consistency tests and modal coverage.
 - [x] Run `npm run test` (43 tests passed), `npm run build`, and `npm run lint` successfully.
-- [ ] Commit and push Phase 7.
+- [x] Commit `c3cd685` and push Phase 7 to `origin/main`.
 - Pending issue: There is no authentication; the active mock staff identity selector demonstrates permissions only. Phase 4's live browser viewport check remains pending.
