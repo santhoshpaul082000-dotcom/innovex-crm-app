@@ -18,6 +18,13 @@ const INBOUND_COLUMNS = [
   { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
 ]
 const OUTBOUND_COLUMNS = INBOUND_COLUMNS
+const ALL_LEAD_COLUMNS = [
+  { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
+  { key: 'email', label: 'Email' }, { key: 'leadSource', label: 'Source' }, { key: 'status', label: 'Status' },
+  { key: 'priority', label: 'Priority' }, { key: 'assignedSalesperson', label: 'Assigned Salesperson' },
+  { key: 'createdDate', label: 'Created Date' }, { key: 'followUpDate', label: 'Follow-up Date' },
+  { key: 'actions', label: 'Actions' }, { key: 'transfer', label: 'Transfer' },
+]
 const FOLLOWUP_COLUMNS = [
   { key: 'leadId', label: 'Lead ID' }, { key: 'fullName', label: 'Name' }, { key: 'phone', label: 'Phone' },
   { key: 'followUpDate', label: 'Follow-up Date' }, { key: 'followUpTime', label: 'Follow-up Time' },
@@ -35,7 +42,7 @@ function StatusBadge({ status }) {
 }
 
 /** Render view/edit/delete lead actions with accessible row-specific labels. @param {{row: object, onView: Function, onEdit: Function, onDelete: Function}} props @returns {JSX.Element} */
-function LeadActions({ row, onView, onEdit, onDelete }) {
+function LeadActions({ row, onView, onEdit, onDelete, permissions = {} }) {
   /** Open the selected lead details dialog. @returns {void} */
   function handleView() { onView(row) }
   /** Open the selected lead editor. @returns {void} */
@@ -44,28 +51,28 @@ function LeadActions({ row, onView, onEdit, onDelete }) {
   function handleDelete() { onDelete(row) }
   return <div className="flex items-center gap-1 whitespace-nowrap">
     <button type="button" onClick={handleView} aria-label={`View ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><Eye size={16} /></button>
-    <button type="button" onClick={handleEdit} aria-label={`Edit ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"><Pencil size={16} /></button>
-    <button type="button" onClick={handleDelete} aria-label={`Delete ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={16} /></button>
+    <button type="button" onClick={handleEdit} disabled={permissions.canEdit === false} aria-label={`Edit ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={16} /></button>
+    <button type="button" onClick={handleDelete} disabled={permissions.canDelete === false} aria-label={`Delete ${row.lead.fullName}`} className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40"><Trash2 size={16} /></button>
   </div>
 }
 
 /** Render separate transfer-column actions and disable already transferred/ineligible leads. @param {{lead: object, transferHistory: Array, onTransfer: Function}} props @returns {JSX.Element} */
-function TransferAction({ lead, transferHistory, onTransfer }) {
+function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true }) {
   const transferred = transferHistory.some(isLeadTransferred)
   /** Find an audit record for this lead. @param {object} entry @returns {boolean} */
   function isLeadTransferred(entry) { return entry.leadId === lead.leadId }
   /** Open confirmation for a transfer-eligible lead. @returns {void} */
   function handleTransfer() { onTransfer(lead) }
-  const enabled = canTransferLead(lead, transferHistory)
+  const enabled = canTransfer && canTransferLead(lead, transferHistory)
   return <button type="button" disabled={!enabled} title={transferred ? 'This lead has already been transferred.' : enabled ? 'Transfer to a counsellor' : 'Only new or follow-up leads can be transferred.'} onClick={handleTransfer} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:text-slate-400"><ArrowRightLeft size={14} />{transferred ? 'Transferred' : 'Transfer'}</button>
 }
 
 /** Render filtered, sortable, paginated telecaller leads in the shared responsive data table. @param {{mode: string, rows: Array, users: Array, transferHistory: Array, onView: Function, onEdit: Function, onDelete: Function, onTransfer: Function}} props @returns {JSX.Element} */
-export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer }) {
+export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, permissions = {} }) {
   const [filters, setFilters] = useState({ query: '', status: '', priority: '', source: '', assignedUserId: '' })
   const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'leadId', direction: 'asc' })
   const [page, setPage] = useState(1)
-  const columns = mode === 'follow-up' ? FOLLOWUP_COLUMNS : mode === 'outbound' ? OUTBOUND_COLUMNS : INBOUND_COLUMNS
+  const columns = mode === 'follow-up' ? FOLLOWUP_COLUMNS : mode === 'all' ? ALL_LEAD_COLUMNS : mode === 'outbound' ? OUTBOUND_COLUMNS : INBOUND_COLUMNS
   const statusOptions = mode === 'follow-up' ? FOLLOWUP_STATUS_OPTIONS : LEAD_STATUS_OPTIONS
   const filtered = filterTelecallerRows(rows, filters)
   const sorted = sortTelecallerRows(filtered, sort.key, sort.direction)
@@ -112,14 +119,15 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
     if (key === 'leadId') content = <span className="font-mono text-xs text-slate-500">{row.lead.leadId}</span>
     else if (key === 'fullName') content = <button type="button" onClick={openLead} className="text-left text-sm font-semibold text-slate-800 hover:text-indigo-700">{row.lead.fullName}</button>
     else if (key === 'phone') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.lead.phone}</span>
+    else if (key === 'email') content = <span className="text-sm text-slate-600">{row.lead.email || '—'}</span>
     else if (key === 'leadSource') content = <span className="text-sm text-slate-600">{row.lead.leadSource}</span>
     else if (key === 'status') content = <StatusBadge status={row.status} />
     else if (key === 'priority') content = <PriorityBadge priority={row.lead.priority} />
     else if (key === 'assignedSalesperson') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.user.fullName}</span>
     else if (key === 'createdDate') content = <span className="whitespace-nowrap text-sm text-slate-500">{row.lead.createdDate}</span>
-    else if (key === 'followUpDate' || key === 'followUpTime') content = <span className="whitespace-nowrap text-sm text-slate-600">{row.followup[key] || '—'}</span>
-    else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} />
-    else content = <TransferAction lead={row.lead} transferHistory={transferHistory} onTransfer={onTransfer} />
+    else if (key === 'followUpDate' || key === 'followUpTime') content = <span className="whitespace-nowrap text-sm text-slate-600">{(row.followup ? row.followup[key] : row.lead[key]) || '—'}</span>
+    else if (key === 'actions') content = <LeadActions row={row} onView={onView} onEdit={onEdit} onDelete={onDelete} permissions={permissions} />
+    else content = <TransferAction lead={row.lead} transferHistory={transferHistory} onTransfer={onTransfer} canTransfer={permissions.canTransfer !== false} />
     /** Open details from the lead-name cell. @returns {void} */
     function openLead() { onView(row) }
     return <td key={key} className="whitespace-nowrap border-t border-slate-100 px-4 py-3">{content}</td>
@@ -148,7 +156,7 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
 
   return <div>
     <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <Input aria-label="Search telecaller leads" placeholder="Search name, phone, or lead ID..." value={filters.query} onChange={handleSearchChange} className="lg:col-span-2" />
+      <Input aria-label={mode === 'all' ? 'Search all leads' : 'Search telecaller leads'} placeholder={mode === 'all' ? 'Search name, phone, email, or lead ID...' : 'Search name, phone, or lead ID...'} value={filters.query} onChange={handleSearchChange} className="lg:col-span-2" />
       <select aria-label="Filter by status" value={filters.status} onChange={handleStatusChange} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-600"><option value="">All statuses</option>{statusOptions.map(renderStatusOption)}</select>
       <select aria-label="Filter by priority" value={filters.priority} onChange={handlePriorityChange} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-600"><option value="">All priorities</option>{PRIORITY_OPTIONS.map(renderPriorityOption)}</select>
       <select aria-label="Filter by source" value={filters.source} onChange={handleSourceChange} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-600"><option value="">All sources</option>{SOURCE_OPTIONS.map(renderSourceOption)}</select>

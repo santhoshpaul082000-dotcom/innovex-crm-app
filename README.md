@@ -23,3 +23,7 @@ The Dashboard route shows today's and overdue follow-ups, searchable lead detail
 The Telecaller routes provide inbound, outbound, and follow-up lead tables with search, filters, sorting, pagination, and view/edit/delete actions. Outbound records can be previewed and imported from local CSV or XLSX files after column mapping and validation; duplicate phone numbers are flagged. Lead edits, imported rows, and Counsellor transfers update frontend state only. Transfers set eligible leads to `Walked-in` and retain transfer history for the current app session. The source JSON fixtures remain unchanged and no Meta integration or backend is used.
 
 Run `npm run test`, `npm run lint`, and `npm run build` to check the project.
+
+## All Leads
+
+The All Leads page reuses the shared lead table for global search, status/source/priority/assignee filters, sorting, pagination, and separate transfer actions. Its detail view shows pipeline progress, chronologically ordered comments, and recent lead activity. Edits, comments, assignments, follow-up schedule changes, transfers, and delete cleanup update frontend session state only; Phase 3 JSON stays unchanged. The demo uses the Center Coordinator mock staff identity to show role-gated controls. No authentication or server-side authorization is implemented.

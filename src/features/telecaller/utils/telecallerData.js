@@ -52,7 +52,7 @@ export function filterTelecallerRows(rows, filters = {}) {
   const query = (filters.query || '').trim().toLowerCase()
   const result = []
   for (const row of rows) {
-    const searchable = `${row.lead.leadId} ${row.lead.fullName} ${row.lead.phone}`.toLowerCase()
+    const searchable = `${row.lead.leadId} ${row.lead.fullName} ${row.lead.phone} ${row.lead.email || ''}`.toLowerCase()
     if (query && !searchable.includes(query)) continue
     if (filters.status && row.status !== filters.status) continue
     if (filters.priority && row.lead.priority !== filters.priority) continue

@@ -41,7 +41,7 @@
 
 ## Phase 5 - Telecaller module
 
-- Status: In progress
+- Status: Complete
 - [x] Add inbound, outbound, and follow-up routes backed by shared frontend state initialized from Phase 3 JSON.
 - [x] Add reusable lead tables with search, column filters, sorting, pagination, resolved salesperson names, and view/edit/delete actions.
 - [x] Add local CSV/XLSX import with file-size/row limits, column mapping, preview, field validation, and duplicate-phone detection.
@@ -51,5 +51,18 @@
 - [x] Add JSDoc and document Phase 5 conventions.
 - [x] `npm run test` passed all 28 tests.
 - [x] Run `npm run test` (28 tests passed), `npm run lint`, and `npm run build`.
-- [ ] Commit and push Phase 5.
+- [x] Commit and push Phase 5 (`b7271ab`).
 - Pending issue: Phase 4's live browser viewport/console check remains unavailable in this environment; SSR/component and responsive-class coverage remains in place.
+
+## Phase 6 - All Lead Management
+
+- Status: In progress
+- [x] Replace the All Leads placeholder with the full responsive table, global search, status/source/priority/assignee filters, sorting, pagination, and a distinct transfer column.
+- [x] Add lead details with pipeline progression, comments by staff name/role and timestamp, recent activity, follow-up history, and quick actions.
+- [x] Add role-gated editing for lead fields, source, assignment, follow-up schedule, and status; validate user/contact/date values and status permissions.
+- [x] Add validated comments, chronological audit history for creation/assignment/comments/follow-ups/transfers/status and other updates.
+- [x] Add confirmed deletion and remove all related records from frontend session state to preserve references.
+- [x] Add JSDoc, error logging, role/data utility tests, and rendered page/modal coverage.
+- [x] Run `npm run test` (36 tests passed), `npm run lint`, and `npm run build` successfully.
+- [ ] Commit and push Phase 6.
+- Pending issue: Authentication is out of scope; All Leads demonstrates permissions using the Center Coordinator mock identity. Phase 4's prior live browser viewport check remains pending.
