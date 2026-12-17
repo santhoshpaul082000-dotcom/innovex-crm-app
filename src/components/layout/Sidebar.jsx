@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Activity, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, Layers3, UsersRound, GraduationCap, X } from 'lucide-react'
+import { Activity, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, Layers3, UsersRound, GraduationCap, Building2, X } from 'lucide-react'
 
 const linkStyle = ({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`
 
@@ -17,6 +17,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
         {!collapsed && telecallerOpen && <div className="ml-5 space-y-1 border-l border-slate-200 pl-3">{[['Inbound','/telecaller/inbound'],['Outbound','/telecaller/outbound'],['Follow-up','/telecaller/follow-up']].map(([label,path]) => <NavLink key={path} to={path} onClick={() => setMobileOpen(false)} className={linkStyle}>{label}</NavLink>)}</div>}
         <NavLink to="/leads" className={linkStyle} onClick={() => setMobileOpen(false)}><Activity size={18} />{!collapsed && 'All Leads'}</NavLink>
         <NavLink to="/counsellor" className={linkStyle} onClick={() => setMobileOpen(false)}><GraduationCap size={18} />{!collapsed && 'Counsellor'}</NavLink>
+        <NavLink to="/coordinator" className={linkStyle} onClick={() => setMobileOpen(false)}><Building2 size={18} />{!collapsed && 'Center Coordinator'}</NavLink>
         <NavLink to="/pipeline" className={linkStyle} onClick={() => setMobileOpen(false)}><Layers3 size={18} />{!collapsed && 'Pipeline'}</NavLink>
       </nav>
       {!collapsed && <div className="border-t border-slate-100 px-5 py-4 text-xs text-slate-400">Innovex CRM</div>}

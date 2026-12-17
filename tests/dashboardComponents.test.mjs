@@ -57,7 +57,8 @@ test('follow-up tables render assigned salesperson and accessible row actions', 
   assert.match(todayMarkup, /href="tel:\+91/)
   assert.match(todayMarkup, /overflow-x-auto/)
   assert.match(todayMarkup, /Asha Menon|Rohan Kulkarni|Meera Iyer/)
-  assert.match(expiredMarkup, /bg-rose-50\/40/)
+  assert.match(expiredMarkup, /data-overdue="true"/)
+  assert.match(expiredMarkup, /bg-rose-100\/80/)
   assert.match(expiredMarkup, /Follow-up Date/)
 })
 

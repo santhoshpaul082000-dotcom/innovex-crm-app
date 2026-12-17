@@ -30,8 +30,12 @@ The All Leads page reuses the shared lead table for global search, status/source
 
 ## Assignment, transfer, comments, and history
 
-Phase 7 adds an acting-staff selector to demonstrate role permissions on All Leads. Active Center Coordinators can assign/reassign leads to Telecallers or Counsellors; assigned Telecallers can transfer eligible leads to Counsellors (`Walked-in`), then assigned Counsellors can transfer them to Center Coordinators (`Registration`). Assigned staff and Coordinators can add timestamped comments. Audit history records actor IDs, action, previous/new values, date/time, and details in React state. The Registration-to-Closed workflow remains for Phase 9; no authentication, backend, or source JSON writes are used.
+Phase 7 adds an acting-staff selector to demonstrate role permissions on All Leads. Active Center Coordinators can assign/reassign leads to Telecallers or Counsellors; assigned Telecallers can transfer eligible leads to Counsellors (`Walked-in`), then assigned Counsellors can transfer them to Center Coordinators (`Registration`). Assigned staff and Coordinators can add timestamped comments. Audit history records actor IDs, action, previous/new values, date/time, and details in React state. No authentication, backend, or source JSON writes are used.
 
 ## Counsellor
 
 The Counsellor route lists only Walked-in leads assigned to the selected active Counsellor. It reuses All Leads session state and shared lead table/details; the counselling editor records course interest, requirements, remarks, outcome, and optional follow-up scheduling. Comments, follow-up changes, and Counsellor-to-Coordinator transfers are recorded in session audit history; eligible transfers set status to Registration. Phase 3 seed leads are not assigned to Counsellors, so the initial queue is empty until a Telecaller handoff is completed in All Leads. No Coordinator workflow, Registration closure, backend, or source JSON updates are included.
+
+## Center Coordinator and appearance
+
+The Center Coordinator route lists Registration leads with searchable/filterable/sortable/paginated records, details, edits, and staff reassignment to active Telecallers or Counsellors. A separate confirmation closes eligible leads to `Closed` and records audit history; pending follow-ups are ended with the closed lead. Past pending follow-up dates/times highlight the entire row red across applicable lead and follow-up tables and clear after completion or rescheduling. Dark mode is the default and Settings provides a persisted Dark/Light toggle. Role checks are frontend workflow demonstrations; there is no authentication, backend, or database.

@@ -6,6 +6,7 @@ import Card from '../../../components/common/Card.jsx'
 import Input from '../../../components/common/Input.jsx'
 import PriorityBadge from '../../dashboard/components/PriorityBadge.jsx'
 import { canTransferLead, filterTelecallerRows, paginateRows, sortTelecallerRows } from '../utils/telecallerData.js'
+import { hasOverduePendingFollowup } from '../../../utils/followupUtils.js'
 
 const PRIORITY_OPTIONS = ['High', 'Medium', 'Low']
 const SOURCE_OPTIONS = ['Inbound', 'Outbound', 'Meta', 'Website', 'Referral']
@@ -79,7 +80,7 @@ function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true,
 }
 
 /** Render filtered, sortable, paginated telecaller leads in the shared responsive data table. @param {{mode: string, rows: Array, users: Array, transferHistory: Array, onView: Function, onEdit: Function, onDelete: Function, onTransfer: Function}} props @returns {JSX.Element} */
-export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, onComment, permissions = {}, isTransferEligible }) {
+export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, onComment, permissions = {}, isTransferEligible, pendingFollowups = [] }) {
   const [filters, setFilters] = useState({ query: '', status: '', priority: '', source: '', assignedUserId: '' })
   const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'leadId', direction: 'asc' })
   const [page, setPage] = useState(1)
@@ -148,9 +149,10 @@ export default function LeadTable({ mode, rows, users, transferHistory, onView, 
   /** Render one visible lead row with its unique lead or follow-up key. @param {object} row @returns {JSX.Element} */
   function renderRow(row) {
     const key = row.followup?.followUpId || row.lead.leadId
+    const overdue = hasOverduePendingFollowup(row.lead, row.followup ? [row.followup] : pendingFollowups)
     /** Render all cells for the active table layout. @param {object} column @returns {JSX.Element} */
     function renderRowCell(column) { return renderCell(row, column) }
-    return <tr key={key} className="transition hover:bg-slate-50">{columns.map(renderRowCell)}</tr>
+    return <tr key={key} data-overdue={overdue ? 'true' : 'false'} className={`transition ${overdue ? 'bg-rose-100/80 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-950/80' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}>{columns.map(renderRowCell)}</tr>
   }
   /** Render one option for a selectable filter. @param {string} option @returns {JSX.Element} */
   function renderStatusOption(option) { return <option key={option} value={option}>{option}</option> }

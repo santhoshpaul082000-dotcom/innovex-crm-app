@@ -13,7 +13,7 @@ export default function FollowupTable({ title, rows, type, onView, onEdit }) {
   function renderRow(row) {
     /** Open the selected lead's details from its clickable name. @returns {void} */
     function handleLeadClick() { onView(row) }
-    return <tr key={row.followUpId} className={`border-t border-slate-100 transition hover:bg-slate-50 ${isExpired ? 'bg-rose-50/40' : ''}`}>
+    return <tr key={row.followUpId} data-overdue={isExpired ? 'true' : 'false'} className={`border-t border-slate-100 transition ${isExpired ? 'bg-rose-100/80 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-950/80' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}>
       <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-medium text-slate-500">{row.lead.leadId}</td>
       <td className="whitespace-nowrap px-4 py-3.5"><button type="button" onClick={handleLeadClick} className="text-left text-sm font-semibold text-slate-800 hover:text-indigo-700">{row.lead.fullName}</button></td>
       <td className="whitespace-nowrap px-4 py-3.5 text-sm text-slate-600">{row.lead.phone}</td>

@@ -44,11 +44,13 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
     onSave(lead.leadId, { ...draft, fullName: draft.fullName.trim(), phone: normalizePhoneNumber(draft.phone), email: draft.email.trim() })
   }
   /** Confirm the selected assignee exists in the staff list. @param {object} user @returns {boolean} */
-  function isSelectedAssignee(user) { return user.userId === draft.assignedSalespersonId && user.active }
+  function isSelectedAssignee(user) { return user.userId === draft.assignedSalespersonId && user.active && (['Telecaller', 'Counsellor'].includes(user.role) || user.userId === lead?.assignedSalespersonId) }
   /** Render one dropdown option. @param {string} value @returns {JSX.Element} */
   function renderOption(value) { return <option key={value} value={value} disabled={value === lead?.leadStatus && !allowedStatuses.includes(value)}>{value}</option> }
   /** Keep active staff members in assignment options. @param {object} user @returns {boolean} */
   function isActiveUser(user) { return user.active && ['Telecaller', 'Counsellor'].includes(user.role) }
+  /** Keep an unchanged current Coordinator assignment available while reassignment targets remain restricted. @param {object} user @returns {boolean} */
+  function isAssignableCurrentUser(user) { return user.userId === lead?.assignedSalespersonId && user.active && !['Telecaller', 'Counsellor'].includes(user.role) }
   /** Render one staff option. @param {object} user @returns {JSX.Element} */
   function renderUserOption(user) { return <option key={user.userId} value={user.userId}>{user.fullName} · {user.role}</option> }
   /** Render one field-level validation error. @param {string} error @returns {JSX.Element} */
@@ -65,7 +67,7 @@ export default function AllLeadEditModal({ lead, leads, users, permissions, onCl
         <label className="text-sm font-medium text-slate-700">Priority<select disabled={!permissions.editAllFields} value={draft.priority} onChange={handlePriorityChange} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm disabled:bg-slate-100">{['High', 'Medium', 'Low'].map(renderOption)}</select></label>
         <label className="text-sm font-medium text-slate-700">Lead source<select disabled={!permissions.editSource} value={draft.leadSource} onChange={handleSourceChange} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm disabled:bg-slate-100">{SOURCES.map(renderOption)}</select></label>
         <label className="text-sm font-medium text-slate-700">Status<select disabled={!permissions.editStatus} value={draft.leadStatus} onChange={handleStatusChange} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm disabled:bg-slate-100">{statusOptions.map(renderOption)}</select></label>
-        <label className="text-sm font-medium text-slate-700 sm:col-span-2">Assigned salesperson<select disabled={!permissions.editAssignment} value={draft.assignedSalespersonId} onChange={handleAssigneeChange} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm disabled:bg-slate-100">{users.filter(isActiveUser).map(renderUserOption)}</select></label>
+        <label className="text-sm font-medium text-slate-700 sm:col-span-2">Assigned salesperson<select disabled={!permissions.editAssignment} value={draft.assignedSalespersonId} onChange={handleAssigneeChange} className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm disabled:bg-slate-100">{users.some(isAssignableCurrentUser) && <option value={lead.assignedSalespersonId} disabled>{users.find(isAssignableCurrentUser)?.fullName} (current assignment)</option>}{users.filter(isActiveUser).map(renderUserOption)}</select></label>
         <label className="text-sm font-medium text-slate-700">Interested program<Input disabled={!permissions.editAllFields} value={draft.interestedProgram} onChange={handleProgramChange} className="mt-1.5" /></label>
         <label className="text-sm font-medium text-slate-700">Location<Input disabled={!permissions.editAllFields} value={draft.location} onChange={handleLocationChange} className="mt-1.5" /></label>
       </div>

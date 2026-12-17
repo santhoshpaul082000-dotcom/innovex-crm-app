@@ -140,7 +140,7 @@ export default function LeadManagementPage({ mode }) {
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-slate-500">{details.description}</p>{mode === 'outbound' && <Button variant="primary" onClick={openImport}><Upload size={16} />Import CSV / Excel</Button>}</div>
     {notice && <div role="status" className="mb-4 flex items-center justify-between rounded-lg border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><span>{notice}</span><button type="button" onClick={dismissNotice} aria-label="Dismiss notice" className="font-semibold">×</button></div>}
     {(pageError || pageData.error) && <Card className="mb-4 p-4"><p role="alert" className="text-sm text-rose-700">{pageError || pageData.error}</p></Card>}
-    <LeadTable mode={mode} rows={rows} users={staff} transferHistory={transferHistory} onView={handleView} onEdit={handleEdit} onDelete={handleDelete} onTransfer={handleOpenTransfer} />
+    <LeadTable mode={mode} rows={rows} users={staff} transferHistory={transferHistory} pendingFollowups={followups} onView={handleView} onEdit={handleEdit} onDelete={handleDelete} onTransfer={handleOpenTransfer} />
     <LeadDetailsModal lead={selectedView?.lead || null} user={selectedView?.user || null} followups={historyForRow(selectedView)} comments={commentsForRow(selectedView)} transferHistory={transfersForRow(selectedView)} onClose={closeView} />
     <LeadEditModal key={selectedEdit?.leadId || 'closed'} lead={selectedEdit} leads={leads} onClose={closeEdit} onSave={handleSaveLead} />
     <DeleteLeadModal lead={selectedDelete} onClose={closeDelete} onConfirm={handleConfirmDelete} />

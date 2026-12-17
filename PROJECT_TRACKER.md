@@ -91,3 +91,16 @@
 - [x] Run `npm test` (50 tests passed), `npm run lint`, and `npm run build` successfully.
 - [x] Commit and push Phase 8 as a single delivery.
 - Pending data note: Phase 3 seed leads are not assigned to Counsellors, so the queue initially shows an empty state until a Telecaller handoff is completed in All Leads. Phase 4's live browser viewport check remains pending.
+
+## Phase 9 - Center Coordinator module and dark mode
+
+- Status: Complete
+- [x] Add a Center Coordinator route with Registration-only search, source/priority/assignee filters, sorting, pagination, assigned-staff details, and View/Edit/Close actions.
+- [x] Reuse shared lead state for assignment/reassignment to active Telecallers or Counsellors; record assignment, follow-up ownership, schedule, and audit history consistently.
+- [x] Add explicit close confirmation restricted to an active Center Coordinator; transition Registration to Closed, append actor/timestamp/status history, and end pending follow-up reminders.
+- [x] Highlight complete rows for pending follow-up deadlines past local date/time across the Coordinator, shared lead tables, and Dashboard overdue tables. Completed or rescheduled reminders clear the highlight.
+- [x] Add dark mode as the default theme and a Settings toggle for persisted Dark/Light preference; apply dark styling across shell, forms, tables, cards, and modals.
+- [x] Add JSDoc, centralized logging, Coordinator/deadline/theme data tests, and rendered UI coverage.
+- [x] Run `npm test` (60 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
+- [x] Commit and push Phase 9 as one delivery.
+- Pending issue: The app demonstrates role checks with a fixed active Coordinator identity because authentication is outside scope. Phase 4's live browser viewport check remains pending; responsive markup and layout classes are covered by component checks.
