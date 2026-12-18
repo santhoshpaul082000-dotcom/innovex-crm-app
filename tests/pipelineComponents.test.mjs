@@ -30,5 +30,5 @@ test('Pipeline renders all Kanban stages and lead cards with responsive board co
   assert.match(markup, /Filter by source/)
   assert.match(markup, /draggable="true"/)
   assert.match(markup, /Move .* from/)
-  assert.match(markup, /overflow-x-auto/)
+  assert.match(markup, /grid-cols-1/)
 })

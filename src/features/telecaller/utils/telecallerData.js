@@ -65,6 +65,8 @@ export function filterTelecallerRows(rows, filters = {}) {
   return result
 }
 
+const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 }
+
 /** Sort copied table rows by a lead or follow-up field without mutating source arrays. @param {Array} rows @param {string} key @param {'asc'|'desc'} direction @returns {Array} */
 export function sortTelecallerRows(rows, key, direction = 'asc') {
   const multiplier = direction === 'desc' ? -1 : 1
@@ -75,6 +77,7 @@ export function sortTelecallerRows(rows, key, direction = 'asc') {
   }
   /** Compare two table rows according to the requested sort field. @param {object} first @param {object} second @returns {number} */
   function compareRows(first, second) {
+    if (key === 'priority') return ((PRIORITY_RANK[first.lead.priority] ?? 9) - (PRIORITY_RANK[second.lead.priority] ?? 9)) * multiplier
     return String(getValue(first)).localeCompare(String(getValue(second)), undefined, { numeric: true, sensitivity: 'base' }) * multiplier
   }
   return [...rows].sort(compareRows)

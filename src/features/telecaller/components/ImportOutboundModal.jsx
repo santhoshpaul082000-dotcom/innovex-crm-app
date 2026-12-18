@@ -89,7 +89,7 @@ export default function ImportOutboundModal({ open, existingLeads, onClose, onIm
   function isDuplicateError(errorText) { return errorText.includes('Duplicate phone') }
   if (!open) return null
 
-  return <Modal open onClose={handleClose} title="Import outbound leads" contentClassName="max-h-[94vh] max-w-3xl overflow-hidden">
+  return <Modal open onClose={handleClose} title="Import outbound leads" contentClassName="min-h-[30rem] max-h-[94vh] max-w-3xl overflow-hidden flex flex-col">
     <div className="max-h-[84vh] space-y-5 overflow-y-auto pr-1">
       <p className="-mt-2 text-sm text-slate-500">Select a CSV or Excel file, map its columns, and review the rows before adding them to this session.</p>
       <label className="block text-sm font-medium text-slate-700">Choose file<input type="file" accept=".csv,.xlsx" aria-label="Choose CSV or XLSX file" onChange={handleFileChange} className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white p-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-indigo-700" /></label>
@@ -100,7 +100,7 @@ export default function ImportOutboundModal({ open, existingLeads, onClose, onIm
         <section><h3 className="mb-3 text-sm font-semibold text-slate-800">Map file columns</h3><div className="grid gap-3 sm:grid-cols-2">{IMPORT_FIELDS.map(renderMappingField)}</div><p className="mt-2 text-xs text-slate-500">Name and phone are required. Imported leads are assigned to your outbound queue.</p></section>
         <section><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-semibold text-slate-800">Preview</h3><div className="flex gap-3 text-xs"><span className="text-emerald-700">{validCount} ready</span><span className="text-rose-700">{preview.length - validCount} invalid</span><span className="text-amber-700">{duplicateCount} duplicate phones</span></div></div><div className="overflow-x-auto rounded-lg border border-slate-200"><table className="w-full min-w-[520px] text-left"><thead className="bg-slate-50"><tr><th scope="col" className="px-3 py-2 text-[10px] uppercase text-slate-500">Row</th><th scope="col" className="px-3 py-2 text-[10px] uppercase text-slate-500">Name</th><th scope="col" className="px-3 py-2 text-[10px] uppercase text-slate-500">Phone</th><th scope="col" className="px-3 py-2 text-[10px] uppercase text-slate-500">Validation</th></tr></thead><tbody>{preview.slice(0, 8).map(renderPreviewRow)}</tbody></table></div>{preview.length > 8 && <p className="mt-1 text-xs text-slate-400">Showing the first 8 of {preview.length} rows.</p>}</section>
       </>}
-      {summary && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm font-medium text-emerald-800">Import complete: {summary.imported} leads added, {summary.skipped} invalid or duplicate rows skipped.</p>}
+      {summary && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-900/40 dark:text-white">Import complete: {summary.imported} leads added, {summary.skipped} invalid or duplicate rows skipped.</p>}
       <div className="flex justify-end gap-2 border-t border-slate-100 pt-4"><Button onClick={handleClose}>Close</Button>{parsed && <Button variant="primary" disabled={!validCount || isParsing} onClick={handleImport}>Import {validCount} valid leads</Button>}</div>
     </div>
   </Modal>

@@ -39,7 +39,7 @@ export default function AllLeadDetailsModal({ lead, user, comments, timeline, pe
   }
   if (!lead) return null
 
-  return <Modal open onClose={onClose} title="Lead details">
+  return <Modal open onClose={onClose} title="Lead details" contentClassName="max-w-3xl max-h-[90vh] overflow-y-auto">
     <div className="-mt-2 mb-5 flex items-start justify-between"><div><p className="font-mono text-xs text-slate-500">{lead.leadId}</p><h3 className="mt-1 text-xl font-semibold text-slate-900">{lead.fullName}</h3></div><button type="button" onClick={onClose} aria-label="Close lead details" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
     <dl className="grid grid-cols-1 gap-4 border-y border-slate-100 py-5 sm:grid-cols-2">{[["Phone", lead.phone], ["Email", lead.email], ["Source", lead.leadSource], ["Status", displayLeadStatus(lead.leadStatus)], ["Priority", lead.priority], ["Assigned salesperson", user?.fullName], ["Created", lead.createdDate], ["Follow-up", `${lead.followUpDate || 'Not scheduled'}${lead.followUpTime ? ` · ${lead.followUpTime}` : ''}`], ["Program", lead.interestedProgram], ["Location", lead.location]].map(renderDetail)}</dl>
     <section className="mt-5"><h4 className="text-sm font-semibold text-slate-700">Pipeline progress</h4><ol className="mt-3 flex flex-wrap gap-y-3">{PIPELINE.map(renderPipelineStage)}</ol></section>

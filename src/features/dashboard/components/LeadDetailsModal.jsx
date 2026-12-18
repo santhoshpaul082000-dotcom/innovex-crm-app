@@ -25,7 +25,7 @@ export default function LeadDetailsModal({ lead, user, followups = [], comments 
     return <li key={transfer.transferId} className="flex flex-wrap justify-between gap-2 text-xs text-slate-600"><span>{transfer.sourceUserName || 'Telecaller'} to {transfer.destinationUserName || transfer.destinationRole}</span><time>{transfer.transferDate} {transfer.transferTime}</time></li>
   }
 
-  return <Modal open onClose={onClose} title="Lead details">
+  return <Modal open onClose={onClose} title="Lead details" contentClassName="max-w-3xl max-h-[90vh] overflow-y-auto">
     <div className="-mt-2 mb-5 flex items-start justify-between"><div><p className="font-mono text-xs text-slate-500">{lead.leadId}</p><h3 className="mt-1 text-xl font-semibold text-slate-900">{lead.fullName}</h3></div><button type="button" onClick={onClose} aria-label="Close lead details" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"><X size={18} /></button></div>
     <dl className="grid grid-cols-1 gap-4 border-y border-slate-100 py-5 sm:grid-cols-2"><LeadDetail label="Phone" value={lead.phone} /><LeadDetail label="Email" value={lead.email} /><LeadDetail label="Status" value={displayLeadStatus(lead.leadStatus)} /><LeadDetail label="Priority" value={lead.priority} /><LeadDetail label="Interested program" value={lead.interestedProgram} /><LeadDetail label="Location" value={lead.location} /><LeadDetail label="Lead source" value={lead.leadSource} /><LeadDetail label="Assigned salesperson" value={user?.fullName || 'Unassigned'} /></dl>
     <div className="mt-4"><p className="text-xs font-medium uppercase tracking-wide text-slate-400">Notes</p><p className="mt-1 text-sm leading-6 text-slate-600">{lead.notes || 'No notes have been added.'}</p></div>

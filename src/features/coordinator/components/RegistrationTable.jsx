@@ -19,7 +19,7 @@ const PRIORITIES = ['High', 'Medium', 'Low']
 /** Render the searchable Registration register with sorting, filters, paging, and lead actions. @param {object} props @returns {JSX.Element} */
 export default function RegistrationTable({ rows, followups, now = new Date(), onView, onEdit, onClose }) {
   const [filters, setFilters] = useState({ query: '', source: '', priority: '', assignedUserId: '' })
-  const [sort, setSort] = useState({ key: 'createdDate', direction: 'desc' })
+  const [sort, setSort] = useState({ key: 'priority', direction: 'asc' })
   const [page, setPage] = useState(1)
   const filteredRows = filterRegistrationRows(rows, filters)
   const pageData = paginateRegistrationRows(sortRegistrationRows(filteredRows, sort.key, sort.direction), page)

@@ -124,4 +124,21 @@
 - [x] Synchronize status, assignment, pending follow-ups, and audit history with All Leads session state.
 - [x] Add grouping/filter, role-permission, and server-rendered responsive board tests.
 - [x] Run `npm test` (65 tests passed), `npm run lint`, `npm run build`, and `git diff --check` successfully.
+- [x] Hide Pipeline board and column scrollbar chrome while preserving horizontal and vertical scrolling; ensure the app root fills the viewport.
+- [x] Run `npm run build` and `npm run lint` after the Pipeline scrollbar fix (both passed).
+- [x] Expand Pipeline to the available content width.
+- [x] Constrain the app shell to the dynamic viewport and scroll page content within the main panel so the shell background and sidebar fill the browser window; set the dark document canvas to match the theme.
+- [x] Run `npm run build` and `npm run lint` after the viewport shell fix (both passed).
 - Pending issues: Browser-based drag interaction could not be exercised in this environment; drag event wiring is covered by markup, and the same move handler is used by the accessible stage selector.
+
+## Phase 12 - UI polish, header search, priority sorting, and viewport fixes
+
+- Status: Complete
+- [x] Added header Sun/Moon theme toggle and global search with sidebar tab auto-suggest and lead search.
+- [x] Redesigned Pipeline into a responsive 5-column grid (`grid-cols-1 md:grid-cols-2 xl:grid-cols-5`) and locked root viewport sizing to prevent outer page overflow.
+- [x] Widened Lead details modals (`max-w-3xl`), increased Outbound import modal height, and fixed `.page-enter` transform so modal backdrops cover the full viewport.
+- [x] Assigned `Walked-in` seed leads `L-2026-020` and `L-2026-021` to Counsellor `U004`.
+- [x] Updated default sorting to priority-first (`High` → `Medium` → `Low`) across Inbound, Outbound, Counsellor, Center Coordinator, All Leads, and Pipeline, while keeping follow-up tables date-first.
+- [x] Limited Dashboard Today's and Expired Follow-ups tables to top 3 records and aligned `DateRangeFilter` controls cleanly.
+- [x] Improved success alert styling with dark-mode white text and dismiss buttons; refined light-mode contrast, borders, and collapsed sidebar header alignment.
+- [x] Run `npm test` (65 tests passed), `npm run lint`, and `npm run build` successfully.

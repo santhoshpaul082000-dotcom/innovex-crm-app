@@ -28,13 +28,18 @@ export function filterRegistrationRows(rows, filters = {}) {
   }
 }
 
+const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 }
+
 /** Sort a copy of Registration rows by a lead field and requested direction. @param {Array<object>} rows @param {string} key @param {'asc'|'desc'} direction @returns {Array<object>} */
 export function sortRegistrationRows(rows, key, direction = 'asc') {
   const multiplier = direction === 'desc' ? -1 : 1
   return [...rows].sort(compareRows)
 
   /** Compare stable row values without changing source order. @param {object} first @param {object} second @returns {number} */
-  function compareRows(first, second) { return String(first.lead[key] || '').localeCompare(String(second.lead[key] || ''), undefined, { numeric: true }) * multiplier }
+  function compareRows(first, second) {
+    if (key === 'priority') return ((PRIORITY_RANK[first.lead.priority] ?? 9) - (PRIORITY_RANK[second.lead.priority] ?? 9)) * multiplier
+    return String(first.lead[key] || '').localeCompare(String(second.lead[key] || ''), undefined, { numeric: true }) * multiplier
+  }
 }
 
 /** Paginate a copied Registration row list and clamp to the current valid page. @param {Array<object>} rows @param {number} requestedPage @param {number} pageSize @returns {object} */

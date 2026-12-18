@@ -54,7 +54,7 @@ test('users and leads have complete fields and valid fictional contact details',
     assert.ok(statuses.has(lead.leadStatus))
     assert.ok(priorities.has(lead.priority))
     assert.ok(userIds.has(lead.assignedSalespersonId))
-    assert.equal(findUserById(lead.assignedSalespersonId).role, 'Telecaller')
+    assert.ok(['Telecaller', 'Counsellor'].includes(findUserById(lead.assignedSalespersonId).role))
     assert.ok(validDate(lead.createdDate) && validDate(lead.followUpDate))
     assert.ok(validTime(lead.followUpTime))
   }

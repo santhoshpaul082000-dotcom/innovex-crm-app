@@ -85,7 +85,7 @@ function TransferAction({ lead, transferHistory, onTransfer, canTransfer = true,
 /** Render filtered, sortable, paginated telecaller leads in the shared responsive data table. @param {{mode: string, rows: Array, users: Array, transferHistory: Array, onView: Function, onEdit: Function, onDelete: Function, onTransfer: Function}} props @returns {JSX.Element} */
 export default function LeadTable({ mode, rows, users, transferHistory, onView, onEdit, onDelete, onTransfer, onComment, permissions = {}, isTransferEligible, pendingFollowups = [] }) {
   const [filters, setFilters] = useState({ query: '', status: '', priority: '', source: '', assignedUserId: '' })
-  const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'leadId', direction: 'asc' })
+  const [sort, setSort] = useState({ key: mode === 'follow-up' ? 'followUpDate' : 'priority', direction: 'asc' })
   const [page, setPage] = useState(1)
   const columns = mode === 'follow-up' ? FOLLOWUP_COLUMNS : mode === 'all' ? ALL_LEAD_COLUMNS : mode === 'counsellor' ? COUNSELLOR_COLUMNS : mode === 'outbound' ? OUTBOUND_COLUMNS : INBOUND_COLUMNS
   const statusOptions = mode === 'follow-up' ? FOLLOWUP_STATUS_OPTIONS : LEAD_STATUS_OPTIONS

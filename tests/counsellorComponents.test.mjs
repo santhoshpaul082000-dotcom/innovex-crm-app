@@ -38,7 +38,7 @@ test('Counsellor dashboard renders workflow navigation and empty state', functio
   const content = createElement(MemoryRouter, null, createElement(AllLeadsDataProvider, null, createElement(CounsellorPage)))
   const markup = render(content)
   for (const label of ['Counsellor Dashboard', 'Acting Counsellor']) assert.ok(markup.includes(label), `Expected Counsellor page to include ${label}`)
-  assert.match(markup, /No matching leads/)
+  assert.match(markup, /Kabir Shetty/)
   assert.match(markup, /Filter by priority/)
   const lead = { ...leads[0], leadStatus: 'Walked-in', assignedSalespersonId: users.find(isCounsellor).userId, walkedInDate: '2026-12-17' }
   const rowMarkup = render(createElement(LeadTable, { mode: 'counsellor', rows: [{ lead, user: users.find(isCounsellor), status: lead.leadStatus, followup: null }], users, transferHistory: [], permissions: { canEdit: true, canDelete: false, hideDelete: true, canTransfer: true, canComment: true }, onView: noAction, onEdit: noAction, onComment: noAction, onTransfer: noAction }))

@@ -29,14 +29,18 @@ export function filterPipelineLeads(leads, filters = {}) {
   }
 }
 
+const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 }
+
 /** Group cloned display rows in workflow order while accepting the legacy initial status. @param {Array<object>} leads @returns {Array<{status: string, leads: Array<object>}>} */
 export function groupPipelineLeads(leads) {
   return PIPELINE_STAGES.map(createStageGroup)
 
   /** Select leads belonging to one displayed pipeline stage without editing them. @param {string} status @returns {{status: string, leads: Array<object>}} */
   function createStageGroup(status) {
-    return { status, leads: leads.filter(matchesStage) }
+    return { status, leads: leads.filter(matchesStage).sort(byPriority) }
     /** Compare the user-facing status so legacy New / Initial records are grouped correctly. @param {object} lead @returns {boolean} */
     function matchesStage(lead) { return displayLeadStatus(lead.leadStatus) === status }
+    /** Sort leads within a stage by priority (High -> Medium -> Low). @param {object} a @param {object} b @returns {number} */
+    function byPriority(a, b) { return (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9) }
   }
 }

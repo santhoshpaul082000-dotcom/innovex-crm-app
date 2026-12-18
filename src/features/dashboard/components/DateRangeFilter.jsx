@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarDays, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import Button from '../../../components/common/Button.jsx'
 import Input from '../../../components/common/Input.jsx'
 import { getDefaultDateRange, isValidDateRange } from '../utils/dashboardData.js'
@@ -36,10 +36,9 @@ export default function DateRangeFilter({ value, onApply, onReset, className = '
   }
 
   return <section aria-label="Dashboard date range" className={`${className} rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex sm:flex-wrap sm:items-end sm:gap-4 sm:p-5`}>
-    <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700 sm:mb-0 sm:mr-auto"><CalendarDays size={17} className="text-indigo-600" />Filter dashboard data</div>
-    <label className="mb-3 block text-xs font-medium text-slate-600 sm:mb-0">From date<Input type="date" aria-label="From date" value={draft.from} onChange={handleFromChange} className="mt-1.5 h-10 sm:w-40" /></label>
-    <label className="mb-4 block text-xs font-medium text-slate-600 sm:mb-0">To date<Input type="date" aria-label="To date" value={draft.to} onChange={handleToChange} className="mt-1.5 h-10 sm:w-40" /></label>
-    <div className="flex gap-2"><Button variant="primary" onClick={handleApply}>Apply filter</Button><Button onClick={handleReset}><RotateCcw size={15} />Reset</Button></div>
+    <label className="mb-3 flex flex-col gap-1.5 text-xs font-medium text-slate-600 sm:mb-0"><span>From date</span><Input type="date" aria-label="From date" value={draft.from} onChange={handleFromChange} className="h-10 w-full sm:w-40" /></label>
+    <label className="mb-3 flex flex-col gap-1.5 text-xs font-medium text-slate-600 sm:mb-0"><span>To date</span><Input type="date" aria-label="To date" value={draft.to} onChange={handleToChange} className="h-10 w-full sm:w-40" /></label>
+    <div className="flex shrink-0 gap-2"><Button variant="primary" onClick={handleApply}>Apply filter</Button><Button onClick={handleReset}><RotateCcw size={15} />Reset</Button></div>
     {error && <p role="alert" className="mt-3 basis-full text-sm text-rose-700">{error}</p>}
   </section>
 }
