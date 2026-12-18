@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
+import { SlidersHorizontal, Sparkles } from 'lucide-react'
+import Button from '../components/common/Button.jsx'
 import Card from '../components/common/Card.jsx'
+import AiAnalyzeModal from '../components/common/AiAnalyzeModal.jsx'
 import { logError } from '../utils/logger.js'
 import { dashboard, followups, leads, users } from '../utils/mockData.js'
 import CallActivityChart from '../features/dashboard/components/CallActivityChart.jsx'
@@ -46,6 +49,8 @@ export default function DashboardPage() {
   const [followupEdits, setFollowupEdits] = useState({})
   const [selectedRow, setSelectedRow] = useState(null)
   const [editingRow, setEditingRow] = useState(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   const model = buildDashboardModel({ range, today, edits: followupEdits })
@@ -86,10 +91,20 @@ export default function DashboardPage() {
   }
 
   return <div className="rounded-2xl border border-slate-200 p-3 shadow-sm dark:border-slate-700 sm:p-5">
-    <div className="grid gap-4 2xl:grid-cols-[minmax(15rem,0.8fr)_minmax(0,2fr)] 2xl:items-center">
+    <div className="flex flex-wrap items-center justify-between gap-4">
       <DashboardHeader className="mb-0" />
-      <DateRangeFilter className="mb-0" value={range} onApply={handleApplyRange} onReset={handleResetRange} />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={() => setShowFilters((prev) => !prev)}>
+          <SlidersHorizontal size={15} />
+          {showFilters ? 'Hide Filters' : 'Show Filters'}
+        </Button>
+        <Button type="button" variant="primary" onClick={() => setAiOpen(true)}>
+          <Sparkles size={15} />
+          AI Analyze
+        </Button>
+      </div>
     </div>
+    {showFilters && <div className="mt-4"><DateRangeFilter className="mb-0" value={range} onApply={handleApplyRange} onReset={handleResetRange} /></div>}
     {isLoading ? <div className="mt-5"><DashboardSkeleton /></div> : model.error ? <div className="mt-5"><Card className="p-8"><div role="alert" className="text-center"><h2 className="font-semibold text-slate-900">Dashboard unavailable</h2><p className="mt-2 text-sm text-slate-600">{model.error}</p></div></Card></div> : <div className="mt-5 space-y-5">
       <div className="grid gap-4 2xl:grid-cols-2">
         <FollowupTable className="mb-0" title="Today's Follow-ups" type="today" rows={model.today.slice(0, 3)} onView={handleViewLead} onEdit={handleEditFollowup} />
@@ -102,5 +117,6 @@ export default function DashboardPage() {
     </div>}
     <LeadDetailsModal lead={selectedRow?.lead || null} user={selectedRow?.user || null} followups={selectedRow ? selectedLeadFollowups(selectedRow) : []} onClose={closeLeadDetails} />
     <EditFollowupModal key={editingRow?.followUpId || 'closed'} row={editingRow} users={users} onClose={closeFollowupEditor} onSave={handleSaveFollowup} />
+    <AiAnalyzeModal open={aiOpen} onClose={() => setAiOpen(false)} />
   </div>
 }

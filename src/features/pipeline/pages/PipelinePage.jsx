@@ -3,7 +3,6 @@ import { ArrowRight, GripVertical, Search } from 'lucide-react'
 import Badge from '../../../components/common/Badge.jsx'
 import Card from '../../../components/common/Card.jsx'
 import Input from '../../../components/common/Input.jsx'
-import PageHeader from '../../../components/common/PageHeader.jsx'
 import AllLeadDetailsModal from '../../allLeads/components/AllLeadDetailsModal.jsx'
 import { useAllLeadsData } from '../../allLeads/AllLeadsDataContext.jsx'
 import { buildLeadTimeline } from '../../allLeads/utils/leadManagement.js'
@@ -209,33 +208,9 @@ export default function PipelinePage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Pipeline" />
-
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-slate-500">Move leads through the shared workflow. Stage changes follow staff role permissions.</p>
-          <p className="mt-1 text-xs text-slate-400">{filteredLeads.length} of {leads.length} leads</p>
-        </div>
-        <label className="text-xs font-semibold text-slate-500">
-          Acting staff
-          <select
-            aria-label="Acting staff"
-            value={actorId}
-            onChange={(e) => setActorId(e.target.value)}
-            className="mt-1 block min-w-60 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700"
-          >
-            {users.filter((user) => user.active).map((user) => (
-              <option key={user.userId} value={user.userId}>
-                {user.fullName} — {user.role}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
       <Card className="p-4">
-        <div className="grid gap-3 md:grid-cols-[minmax(14rem,1fr)_12rem_12rem]">
-          <label className="relative">
+        <div className="grid gap-3 md:grid-cols-[minmax(14rem,1fr)_11rem_11rem_15rem]">
+          <label className="relative self-end">
             <span className="sr-only">Search leads</span>
             <Search size={16} className="absolute left-3 top-3 text-slate-400" />
             <Input
@@ -275,6 +250,21 @@ export default function PipelinePage() {
               <option>Referral</option>
             </select>
           </label>
+          <label className="text-xs font-medium text-slate-500">
+            Acting staff
+            <select
+              aria-label="Acting staff"
+              value={actorId}
+              onChange={(e) => setActorId(e.target.value)}
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
+            >
+              {users.filter((user) => user.active).map((user) => (
+                <option key={user.userId} value={user.userId}>
+                  {user.fullName} — {user.role}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </Card>
 
@@ -310,7 +300,7 @@ export default function PipelinePage() {
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${color.badge}`}>{group.leads.length}</span>
               </header>
 
-              <div className="pipeline-scrollbar-hidden max-h-[60vh] space-y-2.5 overflow-y-auto pr-0.5">
+              <div className="pipeline-scrollbar-hidden max-h-[72vh] space-y-2.5 overflow-y-auto pr-0.5">
                 {group.leads.length ? (
                   group.leads.map((lead) => (
                     <PipelineLeadCard

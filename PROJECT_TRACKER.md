@@ -1,4 +1,4 @@
-﻿# Innovex CRM project tracker
+# Innovex CRM project tracker
 
 ## Phase 1 - Project foundation and shared layout
 
@@ -141,4 +141,13 @@
 - [x] Updated default sorting to priority-first (`High` → `Medium` → `Low`) across Inbound, Outbound, Counsellor, Center Coordinator, All Leads, and Pipeline, while keeping follow-up tables date-first.
 - [x] Limited Dashboard Today's and Expired Follow-ups tables to top 3 records and aligned `DateRangeFilter` controls cleanly.
 - [x] Improved success alert styling with dark-mode white text and dismiss buttons; refined light-mode contrast, borders, and collapsed sidebar header alignment.
+- [x] Run `npm test` (65 tests passed), `npm run lint`, and `npm run build` successfully.
+
+## Phase 13 - Pipeline header cleanup, AI Analyze, AI Chatbot, and .env setup
+
+- Status: Complete
+- [x] Removed Pipeline breadcrumb/title/subtitle and moved Acting staff inline into the filter bar; moved Pipeline to the top of the sidebar above Dashboard.
+- [x] Added Show/Hide Filters toggle (hidden by default) and AI Analyze button + centered, scrollable `AiAnalyzeModal` on Dashboard.
+- [x] Added floating `AiChatbot` with voice chat UI (listening/speaking indicators), file attachment chips, and inward responsive positioning (`bottom-8 right-8 sm:bottom-10 sm:right-10`).
+- [x] Added `.env` (not gitignored) for dynamic app branding (`VITE_APP_NAME`, `VITE_APP_FULL_NAME`, `VITE_APP_LOGO_LETTER`) and `LOCAL_SETUP.md` for local developer/AI onboarding.
 - [x] Run `npm test` (65 tests passed), `npm run lint`, and `npm run build` successfully.
