@@ -107,12 +107,12 @@ export default function DashboardPage() {
     {showFilters && <div className="mt-4"><DateRangeFilter className="mb-0" value={range} onApply={handleApplyRange} onReset={handleResetRange} /></div>}
     {isLoading ? <div className="mt-5"><DashboardSkeleton /></div> : model.error ? <div className="mt-5"><Card className="p-8"><div role="alert" className="text-center"><h2 className="font-semibold text-slate-900">Dashboard unavailable</h2><p className="mt-2 text-sm text-slate-600">{model.error}</p></div></Card></div> : <div className="mt-5 space-y-5">
       <div className="grid gap-4 2xl:grid-cols-2">
-        <FollowupTable className="mb-0" title="Today's Follow-ups" type="today" rows={model.today.slice(0, 3)} onView={handleViewLead} onEdit={handleEditFollowup} />
-        <FollowupTable className="mb-0" title="Expired Follow-ups" type="expired" rows={model.expired.slice(0, 3)} onView={handleViewLead} onEdit={handleEditFollowup} />
+        <FollowupTable className="mb-0 min-w-0" title="Today's Follow-ups" type="today" rows={model.today.slice(0, 3)} onView={handleViewLead} onEdit={handleEditFollowup} />
+        <FollowupTable className="mb-0 min-w-0" title="Expired Follow-ups" type="expired" rows={model.expired.slice(0, 3)} onView={handleViewLead} onEdit={handleEditFollowup} />
       </div>
       <div className="grid gap-4 2xl:grid-cols-2">
-        <CallActivityChart className="mb-0" activity={model.callActivity} />
-        <LeadConversionFunnel className="mb-0" stages={model.funnel} />
+        <CallActivityChart className="mb-0 min-w-0 overflow-hidden" activity={model.callActivity} />
+        <LeadConversionFunnel className="mb-0 min-w-0 overflow-hidden" stages={model.funnel} />
       </div>
     </div>}
     <LeadDetailsModal lead={selectedRow?.lead || null} user={selectedRow?.user || null} followups={selectedRow ? selectedLeadFollowups(selectedRow) : []} onClose={closeLeadDetails} />
