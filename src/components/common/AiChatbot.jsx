@@ -23,7 +23,37 @@ export default function AiChatbot() {
   const [voiceMode, setVoiceMode] = useState(false)
   const [voiceState, setVoiceState] = useState('listening')
   const [attachments, setAttachments] = useState([])
+  const [size, setSize] = useState({ width: 420, height: 520 })
   const fileInputRef = useRef(null)
+
+  /** Start cursor-based resizing from the left edge, top edge, or top-left corner. @param {'left'|'top'|'corner'} direction @param {PointerEvent} event @returns {void} */
+  function startResize(direction, event) {
+    event.preventDefault()
+    const startX = event.clientX
+    const startY = event.clientY
+    const startWidth = size.width
+    const startHeight = size.height
+
+    function onPointerMove(moveEvent) {
+      const nextWidth =
+        direction === 'left' || direction === 'corner'
+          ? Math.min(720, Math.max(300, startWidth + (startX - moveEvent.clientX)))
+          : startWidth
+      const nextHeight =
+        direction === 'top' || direction === 'corner'
+          ? Math.min(Math.floor(window.innerHeight * 0.85), Math.max(360, startHeight + (startY - moveEvent.clientY)))
+          : startHeight
+      setSize({ width: nextWidth, height: nextHeight })
+    }
+
+    function onPointerUp() {
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerup', onPointerUp)
+    }
+
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerup', onPointerUp)
+  }
 
   /** Send a user message (and any attached files) and append a mock AI reply. @param {Event} event @returns {void} */
   function handleSend(event) {
@@ -77,8 +107,16 @@ export default function AiChatbot() {
       ) : (
         <section
           aria-label="AI Chatbot"
-          className="flex w-[min(calc(100vw-4rem),23rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          style={!minimized ? { width: `min(calc(100vw - 2.5rem), ${size.width}px)`, height: `min(85vh, ${size.height}px)` } : { width: 'min(calc(100vw - 2.5rem), 23rem)' }}
+          className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
         >
+          {!minimized && (
+            <>
+              <div onPointerDown={(e) => startResize('top', e)} aria-hidden="true" className="absolute inset-x-3 top-0 z-10 h-1.5 cursor-ns-resize" />
+              <div onPointerDown={(e) => startResize('left', e)} aria-hidden="true" className="absolute inset-y-3 left-0 z-10 w-1.5 cursor-ew-resize" />
+              <div onPointerDown={(e) => startResize('corner', e)} aria-hidden="true" className="absolute left-0 top-0 z-20 size-3 cursor-nwse-resize" />
+            </>
+          )}
           <header className="flex items-center justify-between bg-indigo-600 px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <Bot size={18} />
@@ -106,7 +144,7 @@ export default function AiChatbot() {
 
           {!minimized && (
             <>
-              <div className="max-h-72 min-h-[14rem] space-y-3 overflow-y-auto p-3.5">
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
                 {messages.map((msg) => (
                   <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div
